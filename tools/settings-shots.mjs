@@ -81,12 +81,14 @@ for (const [name, settings, path, o] of SHOTS.filter(([n]) => !only || only.incl
       continue;
     } else {
       // Salla's API sometimes times out and the dev server answers 500: retry until the header renders.
-      for (let tries = 0; tries < 4; tries++) {
+      let ok = false;
+      for (let tries = 0; tries < 2 && !ok; tries++) {
         await p.goto(BASE + path, { waitUntil: 'load', timeout: 120000 }).catch(() => {});
-        if (await p.waitForSelector('.ried-header', { timeout: 30000 }).then(() => true, () => false)) break;
-        console.log('retry', name, tries + 1);
-        await p.waitForTimeout(5000);
+        ok = await p.waitForSelector('.ried-header', { timeout: 30000 }).then(() => true, () => false);
+        if (!ok) { console.log('retry', name, tries + 1); await p.waitForTimeout(10000); }
       }
+      // Still failing: most likely Salla's rate limit (HTTP 429). Stop rather than keep hitting it.
+      if (!ok) { console.log('stopping at', name); await b.close(); process.exit(3); }
       await p.waitForTimeout(o.wait || 5000);
     }
     await clean(p, o.popups);
