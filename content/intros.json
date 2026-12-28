@@ -1,0 +1,115 @@
+{
+  "blocks": {
+    "ried-hero": {
+      "ar": "الواجهة الرئيسية هي أول ما يراه الزائر: شرائح بصور أو فيديو بعرض الشاشة، مع عنوان ونص وزر يقود إلى العرض أو المجموعة. لكل شريحة صورة للكمبيوتر وأخرى للجوال حتى تبقى الصورة متقنة على كل شاشة.",
+      "en": "The hero is the first thing visitors see: full-width slides with images or video, each with a title, text and a button that leads to an offer or a collection. Every slide takes a desktop and a mobile image, so it stays sharp on any screen."
+    },
+    "ried-marquee": {
+      "ar": "شريط نصي يتحرك بهدوء بين الأقسام، لعبارات قصيرة مثل التوصيل والضمان والدفع الآمن. يأتي بحجمين: صغير كشريط معلومات، وكبير كفاصل تحريري لافت.",
+      "en": "A calmly moving strip of short phrases between blocks, such as delivery, warranty and secure payment. It comes in two sizes: small, as an information strip, and large, as a striking editorial divider."
+    },
+    "ried-category-links": {
+      "ar": "روابط سريعة للتصنيفات بالصور، تساعد الزائر على الوصول لما يبحث عنه بضغطة واحدة. تختار شكل الصورة (دائرة، قوس، مربع، طولي) والتوزيع كصف قابل للتمرير أو شبكة.",
+      "en": "Quick links to categories with images, so visitors reach what they want in one tap. Choose the image shape (circle, arch, square, portrait) and whether they sit in a scrollable row or a grid."
+    },
+    "ried-products": {
+      "ar": "صف أو شبكة منتجات من المصدر الذي تختاره: الأحدث، الأكثر مبيعاً، المخفضة، الأعلى تقييماً، تصنيف محدد، أو منتجات تختارها بنفسك. يستخدم بطاقة المنتج بكل إعداداتها.",
+      "en": "A row or grid of products from the source you choose: latest, best sellers, on sale, top rated, one category, or products you pick yourself. It uses the product card with all its settings."
+    },
+    "ried-product-tabs": {
+      "ar": "عدة مجموعات منتجات في قسم واحد يتنقل بينها الزائر بتبويبات، مثل «جديدنا» و«الأكثر مبيعاً» و«تخفيضات»، فتعرض الكثير في مساحة قليلة.",
+      "en": "Several product groups in one block that visitors switch between with tabs, such as “New”, “Best sellers” and “Sale”, so you show a lot in little space."
+    },
+    "ried-media-products": {
+      "ar": "صورة طولية أو فيديو بجانب صف من المنتجات، لربط قصة بصرية بالمنتجات التي تحكيها. مناسب لمجموعة الموسم أو حملة جديدة.",
+      "en": "A portrait image or video beside a row of products, tying a visual story to the products it tells. Suits a season's collection or a new campaign."
+    },
+    "ried-lookbook": {
+      "ar": "صورة إطلالة عليها نقاط فوق كل منتج ظاهر فيها؛ يضغط الزائر على النقطة ليرى المنتج ويضيفه للسلة. في الجوال تظهر منتجات الإطلالة تحت الصورة.",
+      "en": "A look image with a dot over each product in it; visitors tap a dot to see the product and add it to the cart. On phones, the look's products show under the image."
+    },
+    "ried-before-after": {
+      "ar": "صورتان متطابقتان «قبل» و«بعد» يفصل بينهما مقبض يسحبه الزائر ليرى الفرق. مناسب للعناية والمكياج والتنسيق والترميم.",
+      "en": "Two matching images, “before” and “after”, with a handle visitors drag to see the difference. Suits skincare, make-up, styling and restoration."
+    },
+    "ried-video-reels": {
+      "ar": "فيديوهات عمودية قصيرة بأسلوب الريلز، لكل فيديو منتجه وزر إضافته للسلة. الفيديو صامت ولا يُحمَّل إلا عند ظهوره، فلا يبطئ الصفحة.",
+      "en": "Short vertical videos in a reels style, each with its product and an add-to-cart button. Videos are muted and only load when they come into view, so the page stays fast."
+    },
+    "ried-banner-grid": {
+      "ar": "بنرات تحريرية بتصاميم جاهزة: بنران متجاوران، ثلاثة، بنر كبير واثنان صغيران، عريض وضيق، أو بنر واحد. النص فوق الصورة أو تحتها، بلون فاتح أو داكن حسب الصورة.",
+      "en": "Editorial banners in ready-made designs: two side by side, three, one large and two small, wide and narrow, or a single banner. Text goes over or under the image, light or dark to suit it."
+    },
+    "ried-features": {
+      "ar": "وعود المتجر للعملاء في أيقونات وجمل قصيرة: الشحن، الدفع الآمن، الاستبدال، الدعم. أربعة أشكال: صف بسيط، بطاقات، قائمة بخطوط فاصلة، أو خطوات مرقمة.",
+      "en": "The store's promises to customers in icons and short lines: shipping, secure payment, exchanges, support. Four styles: simple row, cards, list with dividers, or numbered steps."
+    },
+    "ried-image-text": {
+      "ar": "نص وفقرات مع صورة أو فيديو، لقصة المتجر أو التعريف بالحِرفة والخامات. بدون صورة يصبح صفحة نصية أنيقة مثل «من نحن».",
+      "en": "Text and paragraphs with an image or video, for the store's story or its craft and materials. Without an image it becomes an elegant text page such as “About us”."
+    },
+    "ried-countdown": {
+      "ar": "عرض بعداد تنازلي حتى موعد انتهائه، مع خلفية صورة أو فيديو وزر. يختفي القسم تلقائياً عند انتهاء العرض.",
+      "en": "An offer with a countdown to its end date, over an image or video background, with a button. The block hides itself when the offer ends."
+    },
+    "ried-featured-product": {
+      "ar": "منتج واحد في دائرة الضوء: صوره وسعره وألوانه ووصف قصير، مع إضافة سريعة للسلة ورابط لصفحته، وعداد تنازلي اختياري.",
+      "en": "One product in the spotlight: its images, price, colours and a short description, with quick add to cart, a link to its page and an optional countdown."
+    },
+    "ried-swatch-links": {
+      "ar": "روابط بالألوان أو الخامات: دوائر لونية أو صور صغيرة لكل درجة، تقود لتصنيف أو بحث. مناسبة للأقمشة ودرجات المكياج والأحجار.",
+      "en": "Links by colour or material: colour circles or small images for each shade, leading to a category or a search. Suits fabrics, make-up shades and stones."
+    },
+    "ried-testimonials": {
+      "ar": "آراء عملاء تكتبها بنفسك مع الاسم والتقييم والمدينة، في بطاقات هادئة تبني الثقة.",
+      "en": "Customer reviews you write yourself, with name, rating and city, in calm cards that build trust."
+    },
+    "ried-locations": {
+      "ar": "فروع المتجر بعناوينها وأوقات عملها وأرقامها، مع خريطة Google تُحمَّل عند الوصول إليها وزر «الاتجاهات».",
+      "en": "The store's branches with addresses, opening hours and numbers, with a Google map that loads when reached and a “Directions” button."
+    },
+    "ried-scratch": {
+      "ar": "بطاقة «اكشط واربح» داخل الصفحة: يكشط الزائر الطبقة ليكشف جائزته وكود الخصم. يرى كل زائر الجائزة نفسها في كل مرة.",
+      "en": "A “Scratch & win” card on the page: visitors scratch the layer to reveal their prize and discount code. Each visitor sees the same prize every time."
+    },
+    "ried-depth": {
+      "ar": "عرض ثلاثي الأبعاد يتحرك مع التمرير بثلاث حركات: حلقة دوّارة، ممر عمق، أو لوحة مائلة. تجربة لافتة لمجموعة مميزة، ويظهر كشبكة ثابتة لمن يفضّل تقليل الحركة.",
+      "en": "A 3D showcase that moves with scrolling, in three motions: rotating ring, depth tunnel or tilted board. A striking way to present a collection, shown as a still grid to visitors who prefer reduced motion."
+    },
+    "ried-social-gallery": {
+      "ar": "معرض صور مربعة من حساب إنستغرام، مرفوعة على المتجر نفسه فلا تبطئ الصفحة كما يفعل التضمين، مع رابط الحساب وكل منشور.",
+      "en": "A gallery of square images from your Instagram account, uploaded to the store itself so it doesn't slow the page like an embed does, with links to the account and each post."
+    },
+    "ried-faq": {
+      "ar": "أسئلة شائعة بإجابات تنفتح عند الضغط، تختصر على العميل الوقت وتقرؤها محركات البحث.",
+      "en": "Frequently asked questions with answers that open on tap; they save customers time and search engines read them."
+    },
+    "brands": {
+      "ar": "شعارات الماركات كشريط متحرك أو شبكة، بالأبيض والأسود تتلوّن عند المرور إن رغبت.",
+      "en": "Brand logos as a scrolling strip or a grid, optionally in black and white that turns to colour on hover."
+    },
+    "blog": {
+      "ar": "أحدث مقالات المدونة أو مقالات تختارها، في بطاقات بصورة وعنوان ومقتطف.",
+      "en": "The latest blog articles, or ones you choose, in cards with an image, title and excerpt."
+    },
+    "ried-spacer": {
+      "ar": "مسافة بين قسمين بحجم تختاره، مع خط فاصل اختياري.",
+      "en": "Space between two blocks in the size you choose, with an optional divider line."
+    }
+  },
+  "groups": {
+    "style": { "slug": "style", "ar": "الهوية العامة للمتجر: خط العناوين، شكل الزوايا والأزرار، المسافات بين الأقسام، وحركات الظهور الهادئة.", "en": "The store's overall identity: heading font, corner and button shape, spacing between blocks, and calm reveal motion." },
+    "colors": { "slug": "colors", "ar": "الوضع الفاتح والداكن وزر التبديل بينهما، وتخصيص أي لون في المتجر مع ألوان خاصة للوضع الداكن.", "en": "Light and dark mode and the switch between them, plus custom colours for any part of the store, with their own dark mode values." },
+    "announcement": { "slug": "announcement", "ar": "شريط رفيع أعلى كل الصفحات لرسائل قصيرة، تتناوب أو تتحرك كشريط متصل.", "en": "A thin bar at the top of every page for short messages, rotating or moving as a continuous strip." },
+    "header": { "slug": "header", "ar": "ترتيب الشعار والقائمة، التثبيت عند التمرير، الرأس الشفاف فوق الواجهة، والأيقونات وألوانها.", "en": "Logo and menu arrangement, sticky behaviour while scrolling, the transparent header over the hero, and the icons and their colour." },
+    "mobile": { "slug": "mobile", "ar": "الشريط السفلي في الجوال: الرئيسية، التصنيفات، البحث، السلة، وحسابي، مع أسماء الأيقونات.", "en": "The mobile bottom bar: home, categories, search, cart and account, with icon labels." },
+    "card": { "slug": "card", "ar": "بطاقة المنتج في كل المتجر: شكل الصورة، ما يحدث عند المرور، الفيديو، زر الإضافة، اختيار المقاس واللون، الشارات والتقييم.", "en": "The product card across the store: image shape, what happens on hover, video, the add button, choosing size and colour, badges and rating." },
+    "listing": { "slug": "listing", "ar": "صفحات التصنيفات والعروض والبحث والماركات: عدد البطاقات في الصف، مكان الفلاتر، ومسار التنقل.", "en": "Category, offers, search and brand pages: cards per row, where the filters go, and breadcrumbs." },
+    "product": { "slug": "product", "ar": "صفحة المنتج: طريقة عرض الصور، مزايا تحت زر الشراء، معلومات منسدلة، شريط الشراء الثابت، والمنتجات التي شوهدت مؤخراً.", "en": "The product page: how images are shown, benefits under the buy button, drop-down information, the sticky buy bar and recently viewed products." },
+    "cart": { "slug": "cart", "ar": "السلة الجانبية أو صفحة السلة، شريط الشحن المجاني، المنتجات المقترحة، وإشعار الإضافة.", "en": "The cart drawer or cart page, the free shipping bar, suggested products and the add-to-cart notice." },
+    "footer": { "slug": "footer", "ar": "تصميم التذييل الكلاسيكي أو التحريري، لونه، العبارة الكبيرة، اسم المتجر المتدرج، والنشرة البريدية.", "en": "The classic or editorial footer design, its colour, the large line, the fading store name and the newsletter." },
+    "floating": { "slug": "floating", "ar": "زر واتساب العائم وزر العودة للأعلى.", "en": "The floating WhatsApp button and the back-to-top button." },
+    "marketing": { "slug": "marketing", "ar": "نافذة «اكشط واربح» المنبثقة والكوبون المنزلق من جانب الشاشة، لعرض أكواد الخصم بطريقة لافتة.", "en": "The “Scratch & win” popup and the coupon that slides in from the side of the screen, to offer discount codes in a striking way." },
+    "loader": { "slug": "loader", "ar": "شاشة التحميل الأولى بثلاثة أشكال، وشريط التقدّم أثناء التنقل بين الصفحات.", "en": "The first loading screen in three styles, and the progress bar while moving between pages." }
+  }
+}

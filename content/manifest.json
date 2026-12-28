@@ -1,0 +1,5311 @@
+{
+ "blocks": [
+  {
+   "path": "home.ried-hero",
+   "key": "ried-hero",
+   "title": {
+    "ar": "واجهة رئيسية (صور وفيديو)",
+    "en": "Hero slideshow"
+   },
+   "icon": "sicon-image-carousel",
+   "isDefault": true,
+   "guide": {
+    "head": "طريقة الاستخدام: واجهة رئيسية (صور وفيديو)",
+    "steps": [
+     "إضافة شريحة لكل عرض أو مجموعة، ورفع صورة للكمبيوتر (1920×1080) وأخرى للجوال (1080×1350) إن أمكن.",
+     "لاستخدام فيديو: وضع رابط MP4 مباشر في حقل الفيديو، وتبقى الصورة غلافاً حتى يجهز الفيديو.",
+     "كتابة العنوان والنص ونص الزر، ثم اختيار رابط الشريحة.",
+     "ضبط مكان النص ولونه حسب الصورة، ونسبة التعتيم لوضوح الكتابة."
+    ],
+    "tip": "💡 وضع هذا القسم أولاً في الصفحة يجعله أسرع تحميلاً ويُظهره فور فتح المتجر.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "slides",
+     "type": "collection",
+     "format": "collection",
+     "label": "الشرائح",
+     "fields": [
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "الصورة (كمبيوتر)",
+       "description": "المقاس المقترح 1920×1080."
+      },
+      {
+       "id": "mobile_image",
+       "type": "string",
+       "format": "image",
+       "label": "الصورة (جوال)",
+       "description": "اختيارية. المقاس المقترح 1080×1350."
+      },
+      {
+       "id": "video",
+       "type": "string",
+       "format": "url",
+       "label": "فيديو MP4 (اختياري)",
+       "description": "يحل محل الصورة ويعمل صامتاً."
+      },
+      {
+       "id": "eyebrow",
+       "type": "string",
+       "format": "text",
+       "label": "عنوان صغير"
+      },
+      {
+       "id": "title",
+       "type": "string",
+       "format": "text",
+       "label": "العنوان"
+      },
+      {
+       "id": "text",
+       "type": "string",
+       "format": "text",
+       "label": "النص"
+      },
+      {
+       "id": "button",
+       "type": "string",
+       "format": "text",
+       "label": "نص الزر"
+      },
+      {
+       "id": "link",
+       "type": "items",
+       "format": "variable-list",
+       "label": "رابط الشريحة"
+      },
+      {
+       "id": "position",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "مكان النص",
+       "options": [
+        {
+         "label": "البداية",
+         "value": "start"
+        },
+        {
+         "label": "المنتصف",
+         "value": "center"
+        },
+        {
+         "label": "النهاية",
+         "value": "end"
+        }
+       ],
+       "default": "البداية"
+      },
+      {
+       "id": "tone",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "لون النص",
+       "options": [
+        {
+         "label": "فاتح (على صورة داكنة)",
+         "value": "light"
+        },
+        {
+         "label": "داكن (على صورة فاتحة)",
+         "value": "dark"
+        }
+       ],
+       "default": "فاتح (على صورة داكنة)"
+      }
+     ]
+    },
+    {
+     "id": "height",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "الارتفاع",
+     "options": [
+      {
+       "label": "ملء الشاشة",
+       "value": "full"
+      },
+      {
+       "label": "كبير",
+       "value": "large"
+      },
+      {
+       "label": "متوسط",
+       "value": "medium"
+      }
+     ],
+     "default": "كبير"
+    },
+    {
+     "id": "overlay",
+     "type": "number",
+     "format": "integer",
+     "label": "تعتيم الصورة لوضوح النص (%)",
+     "default": 25
+    },
+    {
+     "id": "autoplay",
+     "type": "boolean",
+     "format": "switch",
+     "label": "تنقل تلقائي",
+     "default": true
+    }
+   ],
+   "sections": [
+    {
+     "after": "hero-layout-title",
+     "title": "العرض"
+    }
+   ]
+  },
+  {
+   "path": "home.ried-marquee",
+   "key": "ried-marquee",
+   "title": {
+    "ar": "شريط نصي متحرك",
+    "en": "Scrolling text"
+   },
+   "icon": "sicon-text",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: شريط نصي متحرك",
+    "steps": [
+     "إضافة عبارات قصيرة (كلمتان إلى أربع كلمات لكل عبارة).",
+     "ربط أي عبارة بصفحة عند الحاجة.",
+     "اختيار السرعة وحجم النص والألوان."
+    ],
+    "tip": "💡 الحجم الكبير مناسب كفاصل تحريري بين الأقسام.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "items",
+     "type": "collection",
+     "format": "collection",
+     "label": "النصوص",
+     "fields": [
+      {
+       "id": "text",
+       "type": "string",
+       "format": "text",
+       "label": "النص"
+      },
+      {
+       "id": "link",
+       "type": "items",
+       "format": "variable-list",
+       "label": "الرابط (اختياري)"
+      }
+     ]
+    },
+    {
+     "id": "speed",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "السرعة",
+     "options": [
+      {
+       "label": "بطيئة",
+       "value": "slow"
+      },
+      {
+       "label": "متوسطة",
+       "value": "normal"
+      },
+      {
+       "label": "سريعة",
+       "value": "fast"
+      }
+     ],
+     "default": "متوسطة"
+    },
+    {
+     "id": "size",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "حجم النص",
+     "options": [
+      {
+       "label": "صغير",
+       "value": "small"
+      },
+      {
+       "label": "كبير تحريري",
+       "value": "large"
+      }
+     ],
+     "default": "صغير"
+    },
+    {
+     "id": "bg",
+     "type": "string",
+     "format": "color",
+     "label": "الخلفية",
+     "default": "#1c1917"
+    },
+    {
+     "id": "color",
+     "type": "string",
+     "format": "color",
+     "label": "لون النص",
+     "default": "#faf7f2"
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-category-links",
+   "key": "ried-category-links",
+   "title": {
+    "ar": "روابط التصنيفات",
+    "en": "Category links"
+   },
+   "icon": "sicon-layout-grid",
+   "isDefault": true,
+   "guide": {
+    "head": "طريقة الاستخدام: روابط التصنيفات",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة رابط لكل تصنيف مع صورة واسم.",
+     "اختيار شكل الصور (دائرة، قوس، مربع، طولي) وطريقة التوزيع."
+    ],
+    "tip": "💡 صور بخلفية موحدة تجعل القسم أكثر أناقة.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "تسوّق حسب الفئة"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "items",
+     "type": "collection",
+     "format": "collection",
+     "label": "الروابط",
+     "fields": [
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "الصورة"
+      },
+      {
+       "id": "title",
+       "type": "string",
+       "format": "text",
+       "label": "الاسم"
+      },
+      {
+       "id": "link",
+       "type": "items",
+       "format": "variable-list",
+       "label": "الرابط"
+      }
+     ]
+    },
+    {
+     "id": "shape",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "شكل الصور",
+     "options": [
+      {
+       "label": "دائرة",
+       "value": "circle"
+      },
+      {
+       "label": "قوس",
+       "value": "arch"
+      },
+      {
+       "label": "مربع",
+       "value": "square"
+      },
+      {
+       "label": "طولي",
+       "value": "portrait"
+      }
+     ],
+     "default": "قوس"
+    },
+    {
+     "id": "layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "التوزيع",
+     "options": [
+      {
+       "label": "صف قابل للتمرير",
+       "value": "scroll"
+      },
+      {
+       "label": "شبكة",
+       "value": "grid"
+      }
+     ],
+     "default": "صف قابل للتمرير"
+    }
+   ],
+   "sections": [
+    {
+     "after": "category-links-layout-title",
+     "title": "العرض"
+    }
+   ]
+  },
+  {
+   "path": "home.ried-products",
+   "key": "ried-products",
+   "title": {
+    "ar": "منتجات",
+    "en": "Products"
+   },
+   "icon": "sicon-box",
+   "isDefault": true,
+   "guide": {
+    "head": "طريقة الاستخدام: منتجات",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "اختيار مصدر المنتجات: الأحدث، الأكثر مبيعاً، المخفضة، من تصنيف، أو منتجات مختارة يدوياً.",
+     "تحديد العدد وطريقة العرض (صف قابل للتمرير أو شبكة).",
+     "إضافة رابط «عرض الكل» عند الحاجة."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "وصل حديثاً"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "أحدث المنتجات"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "source",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "مصدر المنتجات",
+     "options": [
+      {
+       "label": "أحدث المنتجات",
+       "value": "latest"
+      },
+      {
+       "label": "الأكثر مبيعاً",
+       "value": "best_selling"
+      },
+      {
+       "label": "المنتجات المخفضة",
+       "value": "offers"
+      },
+      {
+       "label": "الأعلى تقييماً",
+       "value": "top-rated"
+      },
+      {
+       "label": "من تصنيف",
+       "value": "categories"
+      },
+      {
+       "label": "منتجات مختارة يدوياً",
+       "value": "selected"
+      }
+     ],
+     "default": "أحدث المنتجات"
+    },
+    {
+     "id": "category",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "التصنيف",
+     "options": [],
+     "when": "source = categories"
+    },
+    {
+     "id": "products",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "المنتجات",
+     "options": [],
+     "when": "source = selected"
+    },
+    {
+     "id": "limit",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عدد المنتجات",
+     "options": [
+      {
+       "label": "4",
+       "value": "4"
+      },
+      {
+       "label": "8",
+       "value": "8"
+      },
+      {
+       "label": "12",
+       "value": "12"
+      },
+      {
+       "label": "16",
+       "value": "16"
+      }
+     ],
+     "default": "8",
+     "when": "source != selected"
+    },
+    {
+     "id": "layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "طريقة العرض",
+     "options": [
+      {
+       "label": "صف قابل للتمرير",
+       "value": "slider"
+      },
+      {
+       "label": "شبكة",
+       "value": "grid"
+      }
+     ],
+     "default": "صف قابل للتمرير"
+    },
+    {
+     "id": "view_all",
+     "type": "items",
+     "format": "variable-list",
+     "label": "رابط «عرض الكل»"
+    }
+   ],
+   "sections": [
+    {
+     "after": "products-layout-title",
+     "title": "العرض"
+    }
+   ]
+  },
+  {
+   "path": "home.ried-product-tabs",
+   "key": "ried-product-tabs",
+   "title": {
+    "ar": "منتجات في تبويبات",
+    "en": "Product tabs"
+   },
+   "icon": "sicon-layout-01",
+   "isDefault": true,
+   "guide": {
+    "head": "طريقة الاستخدام: منتجات في تبويبات",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة تبويب لكل مجموعة مع اسم قصير.",
+     "اختيار مصدر كل تبويب، ثم «التصنيف» عند اختيار «من تصنيف» أو «المنتجات» عند اختيار «منتجات مختارة يدوياً».",
+     "تحديد عدد المنتجات وطريقة العرض."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "اختيارات تناسب الجميع"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "tabs",
+     "type": "collection",
+     "format": "collection",
+     "label": "التبويبات",
+     "fields": [
+      {
+       "id": "label",
+       "type": "string",
+       "format": "text",
+       "label": "اسم التبويب"
+      },
+      {
+       "id": "source",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "مصدر المنتجات",
+       "options": [
+        {
+         "label": "أحدث المنتجات",
+         "value": "latest"
+        },
+        {
+         "label": "الأكثر مبيعاً",
+         "value": "best_selling"
+        },
+        {
+         "label": "المنتجات المخفضة",
+         "value": "offers"
+        },
+        {
+         "label": "الأعلى تقييماً",
+         "value": "top-rated"
+        },
+        {
+         "label": "من تصنيف",
+         "value": "categories"
+        },
+        {
+         "label": "منتجات مختارة يدوياً",
+         "value": "selected"
+        }
+       ],
+       "default": "أحدث المنتجات"
+      },
+      {
+       "id": "category",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "التصنيف",
+       "options": []
+      },
+      {
+       "id": "products",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "المنتجات",
+       "options": []
+      }
+     ]
+    },
+    {
+     "id": "limit",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عدد المنتجات في كل تبويب",
+     "options": [
+      {
+       "label": "4",
+       "value": "4"
+      },
+      {
+       "label": "8",
+       "value": "8"
+      },
+      {
+       "label": "12",
+       "value": "12"
+      }
+     ],
+     "default": "8"
+    },
+    {
+     "id": "layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "طريقة العرض",
+     "options": [
+      {
+       "label": "صف قابل للتمرير",
+       "value": "slider"
+      },
+      {
+       "label": "شبكة",
+       "value": "grid"
+      }
+     ],
+     "default": "صف قابل للتمرير"
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-media-products",
+   "key": "ried-media-products",
+   "title": {
+    "ar": "صورة أو فيديو مع منتجات",
+    "en": "Media with products"
+   },
+   "icon": "sicon-video",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: صورة أو فيديو مع منتجات",
+    "steps": [
+     "رفع صورة طولية (900×1200) أو وضع رابط فيديو MP4.",
+     "كتابة نص قصير على الصورة وزر مع رابطه.",
+     "اختيار مصدر المنتجات المعروضة بجانبها.",
+     "تبديل جهة الصورة عند الحاجة.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "مختارات الموسم"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف",
+     "default": "عبايات بألوان هادئة وقصّات مريحة لكل يوم."
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "بداية السطر"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "image",
+     "type": "string",
+     "format": "image",
+     "label": "الصورة",
+     "description": "طولية مقترحة 900×1200."
+    },
+    {
+     "id": "video",
+     "type": "string",
+     "format": "url",
+     "label": "فيديو MP4 (اختياري)"
+    },
+    {
+     "id": "media_title",
+     "type": "string",
+     "format": "text",
+     "label": "نص على الصورة"
+    },
+    {
+     "id": "button",
+     "type": "string",
+     "format": "text",
+     "label": "نص الزر"
+    },
+    {
+     "id": "link",
+     "type": "items",
+     "format": "variable-list",
+     "label": "رابط الصورة"
+    },
+    {
+     "id": "source",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "مصدر المنتجات",
+     "options": [
+      {
+       "label": "أحدث المنتجات",
+       "value": "latest"
+      },
+      {
+       "label": "الأكثر مبيعاً",
+       "value": "best_selling"
+      },
+      {
+       "label": "المنتجات المخفضة",
+       "value": "offers"
+      },
+      {
+       "label": "الأعلى تقييماً",
+       "value": "top-rated"
+      },
+      {
+       "label": "من تصنيف",
+       "value": "categories"
+      },
+      {
+       "label": "منتجات مختارة يدوياً",
+       "value": "selected"
+      }
+     ],
+     "default": "أحدث المنتجات"
+    },
+    {
+     "id": "category",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "التصنيف",
+     "options": [],
+     "when": "source = categories"
+    },
+    {
+     "id": "products",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "المنتجات",
+     "options": [],
+     "when": "source = selected"
+    },
+    {
+     "id": "limit",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عدد المنتجات",
+     "options": [
+      {
+       "label": "4",
+       "value": "4"
+      },
+      {
+       "label": "8",
+       "value": "8"
+      },
+      {
+       "label": "12",
+       "value": "12"
+      },
+      {
+       "label": "16",
+       "value": "16"
+      }
+     ],
+     "default": "8",
+     "when": "source != selected"
+    },
+    {
+     "id": "reverse",
+     "type": "boolean",
+     "format": "switch",
+     "label": "الصورة في الجهة الأخرى",
+     "default": false
+    }
+   ],
+   "sections": [
+    {
+     "after": "media-products-layout-title",
+     "title": "العرض"
+    }
+   ]
+  },
+  {
+   "path": "home.ried-lookbook",
+   "key": "ried-lookbook",
+   "title": {
+    "ar": "تسوّق الإطلالة (Lookbook)",
+    "en": "Shop the look"
+   },
+   "icon": "sicon-shirt",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: تسوّق الإطلالة (Lookbook)",
+    "steps": [
+     "إضافة إطلالة لكل صورة.",
+     "اختيار حتى ٣ منتجات ظاهرة في الصورة.",
+     "وضع نقطة كل منتج بنسبة أفقية وعمودية من 0 إلى 100 (50 و50 تعني منتصف الصورة).",
+     "في الجوال تظهر منتجات الإطلالة تحت الصورة تلقائياً.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم."
+    ],
+    "tip": "💡 المعاينة الحية تساعد على ضبط مكان النقاط بدقة.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "إطلالة الأسبوع"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "تسوّق الإطلالة"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "looks",
+     "type": "collection",
+     "format": "collection",
+     "label": "الإطلالات",
+     "fields": [
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "صورة الإطلالة"
+      },
+      {
+       "id": "title",
+       "type": "string",
+       "format": "text",
+       "label": "اسم الإطلالة"
+      },
+      {
+       "id": "product_1",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "المنتج ١",
+       "options": []
+      },
+      {
+       "id": "x_1",
+       "type": "number",
+       "format": "integer",
+       "label": "المنتج ١: الموضع الأفقي %",
+       "default": 30
+      },
+      {
+       "id": "y_1",
+       "type": "number",
+       "format": "integer",
+       "label": "المنتج ١: الموضع العمودي %",
+       "default": 35
+      },
+      {
+       "id": "product_2",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "المنتج ٢",
+       "options": []
+      },
+      {
+       "id": "x_2",
+       "type": "number",
+       "format": "integer",
+       "label": "المنتج ٢: الموضع الأفقي %",
+       "default": 60
+      },
+      {
+       "id": "y_2",
+       "type": "number",
+       "format": "integer",
+       "label": "المنتج ٢: الموضع العمودي %",
+       "default": 60
+      },
+      {
+       "id": "product_3",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "المنتج ٣",
+       "options": []
+      },
+      {
+       "id": "x_3",
+       "type": "number",
+       "format": "integer",
+       "label": "المنتج ٣: الموضع الأفقي %",
+       "default": 45
+      },
+      {
+       "id": "y_3",
+       "type": "number",
+       "format": "integer",
+       "label": "المنتج ٣: الموضع العمودي %",
+       "default": 80
+      }
+     ]
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-before-after",
+   "key": "ried-before-after",
+   "title": {
+    "ar": "قبل وبعد",
+    "en": "Before / after"
+   },
+   "icon": "sicon-arrow-left-right",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: قبل وبعد",
+    "steps": [
+     "رفع صورتين بالمقاس نفسه: «قبل» و«بعد».",
+     "تعديل عنواني الصورتين عند الحاجة.",
+     "اختيار موضع الفاصل عند البداية وشكل الإطار.",
+     "إضافة زر يقود للمنتج (اختياري).",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم."
+    ],
+    "tip": "💡 مناسب لمنتجات العناية والمكياج وتنسيق الإطلالات.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "الفرق واضح"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "before",
+     "type": "string",
+     "format": "image",
+     "label": "صورة «قبل»"
+    },
+    {
+     "id": "after",
+     "type": "string",
+     "format": "image",
+     "label": "صورة «بعد»"
+    },
+    {
+     "id": "before_label",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان «قبل»",
+     "default": "قبل"
+    },
+    {
+     "id": "after_label",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان «بعد»",
+     "default": "بعد"
+    },
+    {
+     "id": "start",
+     "type": "number",
+     "format": "integer",
+     "label": "موضع الفاصل عند البداية %",
+     "default": 50
+    },
+    {
+     "id": "ratio",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "شكل الإطار",
+     "options": [
+      {
+       "label": "عريض 16:9",
+       "value": "16-9"
+      },
+      {
+       "label": "4:3",
+       "value": "4-3"
+      },
+      {
+       "label": "مربع",
+       "value": "1-1"
+      },
+      {
+       "label": "طولي 4:5",
+       "value": "4-5"
+      }
+     ],
+     "default": "عريض 16:9"
+    },
+    {
+     "id": "link",
+     "type": "items",
+     "format": "variable-list",
+     "label": "رابط المنتج (اختياري)"
+    },
+    {
+     "id": "button",
+     "type": "string",
+     "format": "text",
+     "label": "نص الزر"
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-video-reels",
+   "key": "ried-video-reels",
+   "title": {
+    "ar": "فيديوهات قابلة للتسوق",
+    "en": "Shoppable reels"
+   },
+   "icon": "sicon-video",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: فيديوهات قابلة للتسوق",
+    "steps": [
+     "إضافة فيديو عمودي 9:16 بصيغة MP4 (يُفضّل أقل من 8 ميجابايت).",
+     "رفع صورة غلاف لكل فيديو.",
+     "ربط كل فيديو بالمنتج الظاهر فيه ليظهر زر الإضافة للسلة.",
+     "اختيار طريقة التشغيل.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم."
+    ],
+    "tip": "💡 الفيديو صامت ولا يُحمَّل إلا عند ظهوره، فلا يؤثر على سرعة الصفحة.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "شاهد وتسوّق"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "إطلالات بالفيديو"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "reels",
+     "type": "collection",
+     "format": "collection",
+     "label": "الفيديوهات",
+     "fields": [
+      {
+       "id": "video",
+       "type": "string",
+       "format": "url",
+       "label": "فيديو MP4"
+      },
+      {
+       "id": "poster",
+       "type": "string",
+       "format": "image",
+       "label": "صورة الغلاف"
+      },
+      {
+       "id": "product",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "المنتج في الفيديو",
+       "options": []
+      },
+      {
+       "id": "caption",
+       "type": "string",
+       "format": "text",
+       "label": "تعليق أو حساب"
+      }
+     ]
+    },
+    {
+     "id": "play",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "تشغيل الفيديو",
+     "options": [
+      {
+       "label": "عند الظهور في الشاشة",
+       "value": "view"
+      },
+      {
+       "label": "عند مرور المؤشر أو اللمس",
+       "value": "hover"
+      }
+     ],
+     "default": "عند الظهور في الشاشة"
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-banner-grid",
+   "key": "ried-banner-grid",
+   "title": {
+    "ar": "بنرات تحريرية",
+    "en": "Editorial banners"
+   },
+   "icon": "sicon-layout-grid",
+   "isDefault": true,
+   "guide": {
+    "head": "طريقة الاستخدام: بنرات تحريرية",
+    "steps": [
+     "اختيار التصميم أولاً، فهو يحدد عدد البنرات المعروضة.",
+     "إضافة بنر لكل صورة مع عنوان وزر ورابط.",
+     "رفع صورة خاصة بالجوال عند الحاجة.",
+     "اختيار مكان النص: فوق الصورة أو تحتها.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "التصميم",
+     "options": [
+      {
+       "label": "بنران متجاوران",
+       "value": "duo"
+      },
+      {
+       "label": "ثلاثة بنرات",
+       "value": "trio"
+      },
+      {
+       "label": "بنر كبير واثنان صغيران",
+       "value": "mosaic"
+      },
+      {
+       "label": "بنر عريض وبنر ضيق",
+       "value": "golden"
+      },
+      {
+       "label": "بنر واحد عريض",
+       "value": "single"
+      }
+     ],
+     "default": "بنران متجاوران"
+    },
+    {
+     "id": "banners",
+     "type": "collection",
+     "format": "collection",
+     "label": "البنرات",
+     "fields": [
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "الصورة"
+      },
+      {
+       "id": "mobile_image",
+       "type": "string",
+       "format": "image",
+       "label": "الصورة (جوال)"
+      },
+      {
+       "id": "eyebrow",
+       "type": "string",
+       "format": "text",
+       "label": "عنوان صغير"
+      },
+      {
+       "id": "title",
+       "type": "string",
+       "format": "text",
+       "label": "العنوان"
+      },
+      {
+       "id": "button",
+       "type": "string",
+       "format": "text",
+       "label": "نص الزر"
+      },
+      {
+       "id": "link",
+       "type": "items",
+       "format": "variable-list",
+       "label": "الرابط"
+      },
+      {
+       "id": "tone",
+       "type": "items",
+       "format": "dropdown-list",
+       "label": "لون النص",
+       "options": [
+        {
+         "label": "فاتح (على صورة داكنة)",
+         "value": "light"
+        },
+        {
+         "label": "داكن (على صورة فاتحة)",
+         "value": "dark"
+        }
+       ],
+       "default": "فاتح (على صورة داكنة)"
+      }
+     ]
+    },
+    {
+     "id": "text_style",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "مكان النص",
+     "options": [
+      {
+       "label": "فوق الصورة",
+       "value": "overlay"
+      },
+      {
+       "label": "أسفل الصورة",
+       "value": "below"
+      }
+     ],
+     "default": "فوق الصورة"
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-features",
+   "key": "ried-features",
+   "title": {
+    "ar": "مزايا المتجر",
+    "en": "Store features"
+   },
+   "icon": "sicon-star",
+   "isDefault": true,
+   "guide": {
+    "head": "طريقة الاستخدام: مزايا المتجر",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة ميزة لكل وعد للعملاء: أيقونة (أو صورة صغيرة) وعنوان ونص قصير.",
+     "اختيار الشكل: صف بسيط، بطاقات، قائمة بخطوط فاصلة، أو خطوات مرقمة.",
+     "تحديد عدد الأعمدة وشكل الأيقونة."
+    ],
+    "tip": "💡 «خطوات مرقمة» مناسبة لشرح طريقة الطلب أو العناية بالمنتج.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "لماذا نحن؟"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "items",
+     "type": "collection",
+     "format": "collection",
+     "label": "المزايا",
+     "fields": [
+      {
+       "id": "icon",
+       "type": "string",
+       "format": "icon",
+       "label": "الأيقونة",
+       "default": "sicon-shipping-fast"
+      },
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "صورة بدل الأيقونة (اختيارية)"
+      },
+      {
+       "id": "title",
+       "type": "string",
+       "format": "text",
+       "label": "العنوان"
+      },
+      {
+       "id": "text",
+       "type": "string",
+       "format": "textarea",
+       "label": "النص"
+      },
+      {
+       "id": "link",
+       "type": "items",
+       "format": "variable-list",
+       "label": "الرابط (اختياري)"
+      }
+     ]
+    },
+    {
+     "id": "layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "الشكل",
+     "options": [
+      {
+       "label": "صف بسيط",
+       "value": "row"
+      },
+      {
+       "label": "بطاقات",
+       "value": "cards"
+      },
+      {
+       "label": "قائمة بخطوط فاصلة",
+       "value": "list"
+      },
+      {
+       "label": "خطوات مرقمة",
+       "value": "steps"
+      }
+     ],
+     "default": "صف بسيط"
+    },
+    {
+     "id": "columns",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عدد الأعمدة (كمبيوتر)",
+     "options": [
+      {
+       "label": "2",
+       "value": "2"
+      },
+      {
+       "label": "3",
+       "value": "3"
+      },
+      {
+       "label": "4",
+       "value": "4"
+      }
+     ],
+     "default": "4"
+    },
+    {
+     "id": "icon_style",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "شكل الأيقونة",
+     "options": [
+      {
+       "label": "بسيطة",
+       "value": "plain"
+      },
+      {
+       "label": "داخل دائرة ملونة",
+       "value": "circle"
+      },
+      {
+       "label": "داخل دائرة بإطار",
+       "value": "outline"
+      }
+     ],
+     "default": "داخل دائرة ملونة"
+    }
+   ],
+   "sections": [
+    {
+     "after": "features-layout-title",
+     "title": "العرض"
+    }
+   ]
+  },
+  {
+   "path": "home.ried-image-text",
+   "key": "ried-image-text",
+   "title": {
+    "ar": "نص وفقرات مع صورة أو فيديو",
+    "en": "Text, image or video"
+   },
+   "icon": "sicon-image",
+   "isDefault": true,
+   "guide": {
+    "head": "طريقة الاستخدام: نص وفقرات مع صورة أو فيديو",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة فقرة أو أكثر، ولكل فقرة عنوان فرعي اختياري.",
+     "اختيار نوع الوسائط: بدون، صورة، أو فيديو MP4، ثم مكانها (بجانب النص أو فوقه).",
+     "إضافة زر رئيسي وزر ثانوي مع روابطهما (اختياري).",
+     "اختيار الخلفية وعرض النص."
+    ],
+    "tip": "💡 بدون صورة يصبح القسم صفحة نصية أنيقة مثل «قصتنا» أو «عن المتجر».",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "قصتنا"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "حِرفة تُخاط بعناية"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "بداية السطر"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "paragraphs",
+     "type": "collection",
+     "format": "collection",
+     "label": "الفقرات",
+     "fields": [
+      {
+       "id": "subtitle",
+       "type": "string",
+       "format": "text",
+       "label": "عنوان فرعي (اختياري)"
+      },
+      {
+       "id": "text",
+       "type": "string",
+       "format": "textarea",
+       "label": "النص"
+      }
+     ]
+    },
+    {
+     "id": "media",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "نوع الوسائط",
+     "options": [
+      {
+       "label": "صورة",
+       "value": "image"
+      },
+      {
+       "label": "فيديو MP4",
+       "value": "video"
+      },
+      {
+       "label": "بدون",
+       "value": "none"
+      }
+     ],
+     "default": "صورة"
+    },
+    {
+     "id": "image",
+     "type": "string",
+     "format": "image",
+     "label": "الصورة",
+     "when": "media != none"
+    },
+    {
+     "id": "video",
+     "type": "string",
+     "format": "url",
+     "label": "رابط فيديو MP4",
+     "when": "media = video"
+    },
+    {
+     "id": "media_position",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "مكان الوسائط",
+     "options": [
+      {
+       "label": "بجانب النص (البداية)",
+       "value": "start"
+      },
+      {
+       "label": "بجانب النص (النهاية)",
+       "value": "end"
+      },
+      {
+       "label": "فوق النص",
+       "value": "above"
+      }
+     ],
+     "default": "بجانب النص (البداية)",
+     "when": "media != none"
+    },
+    {
+     "id": "button",
+     "type": "string",
+     "format": "text",
+     "label": "نص الزر الرئيسي"
+    },
+    {
+     "id": "link",
+     "type": "items",
+     "format": "variable-list",
+     "label": "رابط الزر الرئيسي"
+    },
+    {
+     "id": "button_2",
+     "type": "string",
+     "format": "text",
+     "label": "نص الزر الثانوي"
+    },
+    {
+     "id": "link_2",
+     "type": "items",
+     "format": "variable-list",
+     "label": "رابط الزر الثانوي"
+    },
+    {
+     "id": "width",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عرض النص",
+     "options": [
+      {
+       "label": "ضيق (أسهل للقراءة)",
+       "value": "narrow"
+      },
+      {
+       "label": "عريض",
+       "value": "wide"
+      }
+     ],
+     "default": "ضيق (أسهل للقراءة)"
+    }
+   ],
+   "sections": [
+    {
+     "after": "image-text-media-title",
+     "title": "الصورة أو الفيديو"
+    },
+    {
+     "after": "image-text-buttons-title",
+     "title": "الأزرار"
+    },
+    {
+     "after": "image-text-layout-title",
+     "title": "العرض"
+    }
+   ]
+  },
+  {
+   "path": "home.ried-countdown",
+   "key": "ried-countdown",
+   "title": {
+    "ar": "عرض بعداد تنازلي",
+    "en": "Countdown offer"
+   },
+   "icon": "sicon-time",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: عرض بعداد تنازلي",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "تحديد تاريخ ووقت انتهاء العرض.",
+     "رفع صورة خلفية أو وضع رابط فيديو MP4 (اختياري).",
+     "كتابة نص الزر ورابطه."
+    ],
+    "tip": "💡 يختفي القسم تلقائياً بعد انتهاء العرض، فلا حاجة لحذفه يدوياً.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "عرض لفترة محدودة"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "تخفيضات العيد"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف",
+     "default": "خصومات على تشكيلة مختارة من العبايات، والعرض ينتهي قريباً"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "ends_at",
+     "type": "string",
+     "format": "datetime",
+     "label": "ينتهي العرض في"
+    },
+    {
+     "id": "image",
+     "type": "string",
+     "format": "image",
+     "label": "صورة الخلفية"
+    },
+    {
+     "id": "video",
+     "type": "string",
+     "format": "url",
+     "label": "فيديو خلفية MP4 (اختياري)"
+    },
+    {
+     "id": "button",
+     "type": "string",
+     "format": "text",
+     "label": "نص الزر",
+     "default": "التسوق الآن"
+    },
+    {
+     "id": "link",
+     "type": "items",
+     "format": "variable-list",
+     "label": "رابط الزر"
+    },
+    {
+     "id": "tone",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "لون النص",
+     "options": [
+      {
+       "label": "فاتح (على صورة داكنة)",
+       "value": "light"
+      },
+      {
+       "label": "داكن (على صورة فاتحة)",
+       "value": "dark"
+      }
+     ],
+     "default": "فاتح (على صورة داكنة)"
+    },
+    {
+     "id": "overlay",
+     "type": "number",
+     "format": "integer",
+     "label": "تعتيم الخلفية (%)",
+     "default": 35
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-featured-product",
+   "key": "ried-featured-product",
+   "title": {
+    "ar": "منتج مميز",
+    "en": "Featured product"
+   },
+   "icon": "sicon-star",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: منتج مميز",
+    "steps": [
+     "اختيار المنتج المراد إبرازه.",
+     "إضافة موعد لعداد تنازلي عند وجود عرض (اختياري).",
+     "تبديل جهة الصور عند الحاجة.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم."
+    ],
+    "tip": "💡 يعرض صور المنتج وسعره وألوانه ووصفاً قصيراً مع زر إضافة سريع وزر «عرض المنتج». الخيارات الكاملة (المقاس، الكمية…) تبقى في صفحة المنتج وفي العرض السريع.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "اختيارنا لك"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "بداية السطر"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "product",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "المنتج",
+     "options": []
+    },
+    {
+     "id": "ends_at",
+     "type": "string",
+     "format": "datetime",
+     "label": "عداد تنازلي حتى (اختياري)"
+    },
+    {
+     "id": "reverse",
+     "type": "boolean",
+     "format": "switch",
+     "label": "الصور في الجهة الأخرى",
+     "default": false
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-swatch-links",
+   "key": "ried-swatch-links",
+   "title": {
+    "ar": "روابط بالألوان",
+    "en": "Colour swatches"
+   },
+   "icon": "sicon-color-palette",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: روابط بالألوان",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة لون لكل درجة أو خامة مع اسمها.",
+     "رفع صورة بدل اللون عند الحاجة (خامة، حجر، معدن).",
+     "ربط كل لون بتصنيف أو بحث."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "التسوق حسب اللون"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف",
+     "default": "للدرجات، الأحجار، أو ألوان المعادن."
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "swatches",
+     "type": "collection",
+     "format": "collection",
+     "label": "الألوان",
+     "fields": [
+      {
+       "id": "color",
+       "type": "string",
+       "format": "color",
+       "label": "اللون",
+       "default": "#d9b99b"
+      },
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "صورة بدل اللون (اختيارية)"
+      },
+      {
+       "id": "label",
+       "type": "string",
+       "format": "text",
+       "label": "الاسم"
+      },
+      {
+       "id": "link",
+       "type": "items",
+       "format": "variable-list",
+       "label": "الرابط"
+      }
+     ]
+    },
+    {
+     "id": "shape",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "الشكل",
+     "options": [
+      {
+       "label": "دائرة",
+       "value": "circle"
+      },
+      {
+       "label": "مربع",
+       "value": "square"
+      }
+     ],
+     "default": "دائرة"
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-testimonials",
+   "key": "ried-testimonials",
+   "title": {
+    "ar": "آراء العملاء",
+    "en": "Testimonials"
+   },
+   "icon": "sicon-chat-bubbles",
+   "isDefault": true,
+   "guide": {
+    "head": "طريقة الاستخدام: آراء العملاء",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة رأي لكل عميل: الاسم والنص والتقييم.",
+     "إضافة صورة أو مدينة (اختياري)."
+    ],
+    "tip": "💡 لعرض تقييمات المتجر الحقيقية من سلة يُستخدم عنصر «آراء العملاء» الأساسي من سلة.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "آراء العملاء"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "ثقة نعتز بها"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "items",
+     "type": "collection",
+     "format": "collection",
+     "label": "الآراء",
+     "fields": [
+      {
+       "id": "name",
+       "type": "string",
+       "format": "text",
+       "label": "الاسم"
+      },
+      {
+       "id": "text",
+       "type": "string",
+       "format": "textarea",
+       "label": "الرأي"
+      },
+      {
+       "id": "stars",
+       "type": "number",
+       "format": "integer",
+       "label": "التقييم",
+       "default": 5
+      },
+      {
+       "id": "avatar",
+       "type": "string",
+       "format": "image",
+       "label": "الصورة (اختيارية)"
+      },
+      {
+       "id": "meta",
+       "type": "string",
+       "format": "text",
+       "label": "المدينة أو المنتج"
+      }
+     ]
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-locations",
+   "key": "ried-locations",
+   "title": {
+    "ar": "فروع المتجر",
+    "en": "Store locations"
+   },
+   "icon": "sicon-location",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: فروع المتجر",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "إضافة فرع لكل موقع: الاسم والمدينة والعنوان وأوقات العمل ورقم الهاتف.",
+     "لإظهار الخريطة: فتح الموقع في خرائط Google ← مشاركة ← «تضمين خريطة» ← نسخ الرابط الموجود داخل src فقط ولصقه في حقل الخريطة.",
+     "بدون رابط تضمين يظهر زر «الاتجاهات» فقط، ويعمل اعتماداً على العنوان.",
+     "اختيار الشكل: قائمة مع خريطة أو بطاقات.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم."
+    ],
+    "tip": "💡 الخريطة لا تُحمَّل إلا عند وصول الزائر للقسم، فلا تؤثر على سرعة الصفحة.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "زيارتكم تسعدنا"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "فروعنا"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "locations",
+     "type": "collection",
+     "format": "collection",
+     "label": "الفروع",
+     "fields": [
+      {
+       "id": "name",
+       "type": "string",
+       "format": "text",
+       "label": "اسم الفرع"
+      },
+      {
+       "id": "city",
+       "type": "string",
+       "format": "text",
+       "label": "المدينة"
+      },
+      {
+       "id": "address",
+       "type": "string",
+       "format": "textarea",
+       "label": "العنوان"
+      },
+      {
+       "id": "hours",
+       "type": "string",
+       "format": "text",
+       "label": "أوقات العمل"
+      },
+      {
+       "id": "phone",
+       "type": "string",
+       "format": "text",
+       "label": "رقم الهاتف"
+      },
+      {
+       "id": "whatsapp",
+       "type": "string",
+       "format": "text",
+       "label": "رقم واتساب (مع رمز الدولة)"
+      },
+      {
+       "id": "map",
+       "type": "string",
+       "format": "url",
+       "label": "رابط تضمين الخريطة (Google Maps embed)"
+      },
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "صورة الفرع (اختيارية)"
+      }
+     ]
+    },
+    {
+     "id": "layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "الشكل",
+     "options": [
+      {
+       "label": "قائمة مع خريطة",
+       "value": "map"
+      },
+      {
+       "label": "بطاقات",
+       "value": "cards"
+      }
+     ],
+     "default": "قائمة مع خريطة"
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-scratch",
+   "key": "ried-scratch",
+   "title": {
+    "ar": "اكشط واربح",
+    "en": "Scratch & win"
+   },
+   "icon": "sicon-gift",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: اكشط واربح",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة الجوائز وكود الخصم لكل جائزة وفرصة ظهورها.",
+     "تفعيل «حظ أوفر» لبطاقة بلا جائزة عند الرغبة.",
+     "اختيار لون طبقة الكشط وزر ما بعد الكشف.",
+     "إنشاء أكواد الخصم نفسها من لوحة سلة ← التسويق ← كوبونات الخصم."
+    ],
+    "tip": "💡 يرى كل زائر الجائزة نفسها في كل مرة، فلا يمكن تكرار المحاولة للحصول على جائزة أكبر. للنافذة المنبثقة: إعدادات الثيم ← أدوات تسويقية.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "هدية بانتظارك"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "اكشط واربح"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف",
+     "default": "كشط البطاقة يكشف الجائزة."
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "prizes",
+     "type": "collection",
+     "format": "collection",
+     "label": "الجوائز",
+     "fields": [
+      {
+       "id": "label",
+       "type": "string",
+       "format": "text",
+       "label": "نص الجائزة",
+       "description": "مثل: خصم 15% أو شحن مجاني."
+      },
+      {
+       "id": "code",
+       "type": "string",
+       "format": "text",
+       "label": "كود الخصم (اختياري)"
+      },
+      {
+       "id": "chance",
+       "type": "number",
+       "format": "integer",
+       "label": "فرصة الظهور (%)",
+       "default": 25
+      },
+      {
+       "id": "lose",
+       "type": "boolean",
+       "format": "switch",
+       "label": "بطاقة «حظ أوفر» بلا كود",
+       "description": "تُظهر رسالة تشجيعية بدل الكود.",
+       "default": false
+      }
+     ]
+    },
+    {
+     "id": "foil",
+     "type": "string",
+     "format": "color",
+     "label": "لون طبقة الكشط",
+     "default": "#c9a96e"
+    },
+    {
+     "id": "cover_text",
+     "type": "string",
+     "format": "text",
+     "label": "النص على طبقة الكشط",
+     "default": "اكشط هنا"
+    },
+    {
+     "id": "button",
+     "type": "string",
+     "format": "text",
+     "label": "نص الزر بعد الكشف",
+     "default": "التسوق الآن"
+    },
+    {
+     "id": "link",
+     "type": "items",
+     "format": "variable-list",
+     "label": "رابط الزر"
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-depth",
+   "key": "ried-depth",
+   "title": {
+    "ar": "عرض ثلاثي الأبعاد",
+    "en": "3D scroll showcase"
+   },
+   "icon": "sicon-layers",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: عرض ثلاثي الأبعاد",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة البطاقات: صورة لكل بطاقة مع عنوان ونص قصير ورابط (اختياري). يُفضَّل ٦ صور أو أكثر بنفس المقاس الطولي.",
+     "اختيار الحركة: «حلقة دوّارة» تدور فيها الصور مع التمرير، «ممر عمق» تقترب فيه البطاقات واحدة تلو الأخرى، أو «لوحة مائلة» تستقيم فيها صورة كبيرة وحولها صور صغيرة تطفو.",
+     "اختيار مدة الحركة: كلما طالت احتاج الزائر تمريراً أكثر لإكمالها (لا تنطبق على اللوحة المائلة).",
+     "إضافة زر أسفل القسم مع رابطه (اختياري)."
+    ],
+    "tip": "💡 في «اللوحة المائلة» تكون الصورة الأولى هي الكبيرة وحتى أربع صور بعدها تطفو حولها. من يطلب تقليل الحركة في جهازه يرى الصور كشبكة ثابتة.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "تجربة مختلفة"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "اكتشاف المجموعة"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "items",
+     "type": "collection",
+     "format": "collection",
+     "label": "البطاقات",
+     "fields": [
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "الصورة"
+      },
+      {
+       "id": "title",
+       "type": "string",
+       "format": "text",
+       "label": "العنوان"
+      },
+      {
+       "id": "subtitle",
+       "type": "string",
+       "format": "text",
+       "label": "نص قصير"
+      },
+      {
+       "id": "link",
+       "type": "items",
+       "format": "variable-list",
+       "label": "الرابط (اختياري)"
+      }
+     ]
+    },
+    {
+     "id": "effect",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "الحركة",
+     "options": [
+      {
+       "label": "حلقة دوّارة",
+       "value": "ring"
+      },
+      {
+       "label": "ممر عمق",
+       "value": "tunnel"
+      },
+      {
+       "label": "لوحة مائلة",
+       "value": "tilt"
+      }
+     ],
+     "default": "حلقة دوّارة"
+    },
+    {
+     "id": "length",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "مدة الحركة",
+     "options": [
+      {
+       "label": "قصيرة",
+       "value": "short"
+      },
+      {
+       "label": "متوسطة",
+       "value": "medium"
+      },
+      {
+       "label": "طويلة",
+       "value": "long"
+      }
+     ],
+     "default": "متوسطة",
+     "when": "effect != tilt"
+    },
+    {
+     "id": "button",
+     "type": "string",
+     "format": "text",
+     "label": "نص الزر (اختياري)"
+    },
+    {
+     "id": "link",
+     "type": "items",
+     "format": "variable-list",
+     "label": "رابط الزر"
+    }
+   ],
+   "sections": [
+    {
+     "after": "depth-layout-title",
+     "title": "العرض"
+    }
+   ]
+  },
+  {
+   "path": "home.ried-social-gallery",
+   "key": "ried-social-gallery",
+   "title": {
+    "ar": "معرض إنستغرام",
+    "en": "Social gallery"
+   },
+   "icon": "sicon-instagram",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: معرض إنستغرام",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة اسم الحساب ورابطه.",
+     "رفع حتى ١٢ صورة مربعة، وربط كل صورة بمنشورها (اختياري)."
+    ],
+    "tip": "💡 الصور مرفوعة على المتجر نفسه، فلا تُبطئ الصفحة كما يفعل تضمين إنستغرام.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "تابعونا"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "من إنستغرام"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "handle",
+     "type": "string",
+     "format": "text",
+     "label": "اسم الحساب",
+     "default": "@ried"
+    },
+    {
+     "id": "profile",
+     "type": "string",
+     "format": "url",
+     "label": "رابط الحساب"
+    },
+    {
+     "id": "images",
+     "type": "collection",
+     "format": "collection",
+     "label": "الصور",
+     "fields": [
+      {
+       "id": "image",
+       "type": "string",
+       "format": "image",
+       "label": "الصورة"
+      },
+      {
+       "id": "link",
+       "type": "string",
+       "format": "url",
+       "label": "رابط المنشور (اختياري)"
+      }
+     ]
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-faq",
+   "key": "ried-faq",
+   "title": {
+    "ar": "الأسئلة الشائعة",
+    "en": "FAQ"
+   },
+   "icon": "sicon-help-circle",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: الأسئلة الشائعة",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "إضافة سؤال وإجابته لكل عنصر.",
+     "ترتيب الأسئلة الأهم أولاً."
+    ],
+    "tip": "💡 تُقرأ الأسئلة من محركات البحث وقد تظهر في نتائج Google.",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "الأسئلة الشائعة"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "items",
+     "type": "collection",
+     "format": "collection",
+     "label": "الأسئلة",
+     "fields": [
+      {
+       "id": "question",
+       "type": "string",
+       "format": "text",
+       "label": "السؤال"
+      },
+      {
+       "id": "answer",
+       "type": "string",
+       "format": "textarea",
+       "label": "الإجابة"
+      }
+     ]
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.brands",
+   "key": "brands",
+   "title": {
+    "ar": "الماركات",
+    "en": "Brands"
+   },
+   "icon": "sicon-award-ribbon",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: الماركات",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "اختيار الماركات المعروضة، أو ترك الحقل فارغاً لعرض كل ماركات المتجر.",
+     "اختيار طريقة العرض وتفعيل الأبيض والأسود عند الرغبة."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "ماركاتنا"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "brands",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "الماركات (يُترك فارغاً لعرض كل الماركات)",
+     "options": []
+    },
+    {
+     "id": "style",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "طريقة العرض",
+     "options": [
+      {
+       "label": "شريط متحرك",
+       "value": "marquee"
+      },
+      {
+       "label": "شبكة",
+       "value": "grid"
+      }
+     ],
+     "default": "شريط متحرك"
+    },
+    {
+     "id": "grayscale",
+     "type": "boolean",
+     "format": "switch",
+     "label": "شعارات بالأبيض والأسود (تتلوّن عند المرور)",
+     "default": true
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.blog",
+   "key": "blog",
+   "title": {
+    "ar": "من المدونة",
+    "en": "From the blog"
+   },
+   "icon": "sicon-newspaper",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: من المدونة",
+    "steps": [
+     "العنوان الصغير والعنوان والوصف اختيارية، ويُترك أي منها فارغاً لإخفائه.",
+     "خلفية القسم: لون الصفحة افتراضياً، ويمكن اختيار شريط ملوّن أو تباين أو لون مخصص لتمييز القسم.",
+     "اختيار المقالات، أو ترك الحقل فارغاً لعرض أحدث ثلاث مقالات."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "eyebrow",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان صغير فوق العنوان",
+     "default": "المدونة"
+    },
+    {
+     "id": "title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "default": "نصائح وإلهام"
+    },
+    {
+     "id": "description",
+     "type": "string",
+     "format": "textarea",
+     "label": "الوصف"
+    },
+    {
+     "id": "align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة العنوان",
+     "options": [
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      },
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      }
+     ],
+     "default": "في المنتصف"
+    },
+    {
+     "id": "section_bg",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خلفية القسم",
+     "description": "كل الأقسام تبدأ بلون الصفحة. الشريط الملوّن أو التباين يميّز قسماً مهماً عن جيرانه.",
+     "options": [
+      {
+       "label": "لون الصفحة",
+       "value": "page"
+      },
+      {
+       "label": "شريط ملوّن هادئ",
+       "value": "soft"
+      },
+      {
+       "label": "تباين (خلفية داكنة)",
+       "value": "ink"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون الصفحة"
+    },
+    {
+     "id": "section_bg_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون الخلفية المخصص",
+     "default": "#f2ece3",
+     "when": "section_bg = custom"
+    },
+    {
+     "id": "articles",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "المقالات (يُترك فارغاً لأحدث المقالات)",
+     "options": []
+    }
+   ],
+   "sections": []
+  },
+  {
+   "path": "home.ried-spacer",
+   "key": "ried-spacer",
+   "title": {
+    "ar": "فاصل",
+    "en": "Spacer"
+   },
+   "icon": "sicon-arrow-up-down",
+   "isDefault": false,
+   "guide": {
+    "head": "طريقة الاستخدام: فاصل",
+    "steps": [
+     "اختيار حجم المسافة.",
+     "تفعيل الخط الفاصل عند الرغبة."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "fields": [
+    {
+     "id": "size",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "المسافة",
+     "options": [
+      {
+       "label": "صغيرة",
+       "value": "small"
+      },
+      {
+       "label": "متوسطة",
+       "value": "medium"
+      },
+      {
+       "label": "كبيرة",
+       "value": "large"
+      }
+     ],
+     "default": "متوسطة"
+    },
+    {
+     "id": "line",
+     "type": "boolean",
+     "format": "switch",
+     "label": "خط فاصل",
+     "default": false
+    }
+   ],
+   "sections": []
+  }
+ ],
+ "groups": [
+  {
+   "id": "style",
+   "title": "الهوية والأسلوب",
+   "guide": {
+    "head": "طريقة الاستخدام: الهوية والأسلوب",
+    "steps": [
+     "اختيار نظام الألوان من «الهوية» في لوحة سلة: عاجي، لؤلؤي، وردي، أو ليلي.",
+     "اختيار خط العناوين وشكل الزوايا والأزرار.",
+     "ضبط المسافة بين أقسام الصفحة الرئيسية."
+    ],
+    "tip": "💡 اللون الرئيسي للأزرار والتفاصيل هو لون المتجر نفسه.",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "heading_font",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "خط العناوين",
+     "description": "خط عناوين الأقسام والمنتجات. خط النصوص يبقى خط المتجر، والخطوط الإضافية لا تُحمَّل إلا عند اختيارها · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "خط المتجر",
+       "value": "store"
+      },
+      {
+       "label": "كلاسيكي أنيق (نسخ)",
+       "value": "editorial"
+      },
+      {
+       "label": "عصري (كوفي)",
+       "value": "modern"
+      }
+     ],
+     "default": "خط المتجر"
+    },
+    {
+     "id": "corner_style",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "شكل الزوايا",
+     "description": "استدارة زوايا الصور والبطاقات والنوافذ · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "حادة",
+       "value": "sharp"
+      },
+      {
+       "label": "ناعمة",
+       "value": "soft"
+      },
+      {
+       "label": "دائرية",
+       "value": "round"
+      }
+     ],
+     "default": "ناعمة"
+    },
+    {
+     "id": "button_shape",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "شكل الأزرار",
+     "description": "شكل كل أزرار المتجر · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "مستطيل",
+       "value": "rect"
+      },
+      {
+       "label": "كبسولة",
+       "value": "pill"
+      }
+     ],
+     "default": "مستطيل"
+    },
+    {
+     "id": "section_spacing",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "المسافة بين الأقسام",
+     "description": "المسافة العمودية بين أقسام الصفحة الرئيسية · يظهر في: الصفحة الرئيسية.",
+     "options": [
+      {
+       "label": "متقاربة",
+       "value": "compact"
+      },
+      {
+       "label": "مريحة",
+       "value": "comfortable"
+      },
+      {
+       "label": "واسعة",
+       "value": "airy"
+      }
+     ],
+     "default": "مريحة"
+    },
+    {
+     "id": "animations",
+     "type": "boolean",
+     "format": "switch",
+     "label": "حركات الظهور والتمرير",
+     "description": "ظهور هادئ للأقسام عند التمرير وحركة الصور عند المرور. تتوقف تلقائياً عند تفعيل «تقليل الحركة» في جهاز الزائر · يظهر في: كل صفحات المتجر.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "colors",
+   "title": "ألوان المتجر والوضع الداكن",
+   "guide": {
+    "head": "طريقة الاستخدام: ألوان المتجر",
+    "steps": [
+     "تحديد الوضع اللوني: فاتح، داكن، أو حسب جهاز الزائر.",
+     "تفعيل زر التبديل ليختار الزائر بنفسه.",
+     "لتغيير ألوان بعينها: تفعيل «تخصيص ألوان المتجر» ثم تعديل الألوان المطلوبة فقط.",
+     "ألوان الوضع الداكن تظهر عند اختيار داكن أو حسب الجهاز أو مع زر التبديل."
+    ],
+    "tip": "💡 اللون غير المعدّل يبقى من نظام الألوان المختار.",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "color_mode",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "الوضع اللوني",
+     "description": "الوضع الذي يظهر به المتجر عند أول زيارة · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "فاتح دائماً",
+       "value": "light"
+      },
+      {
+       "label": "داكن دائماً",
+       "value": "dark"
+      },
+      {
+       "label": "حسب إعداد جهاز الزائر",
+       "value": "auto"
+      }
+     ],
+     "default": "فاتح دائماً"
+    },
+    {
+     "id": "mode_switch",
+     "type": "boolean",
+     "format": "switch",
+     "label": "زر تبديل الوضع الفاتح والداكن",
+     "description": "زر صغير في رأس الصفحة يتيح للزائر التبديل بين الوضعين، ويُحفظ اختياره · يظهر في: رأس الصفحة في كل الصفحات.",
+     "default": false
+    },
+    {
+     "id": "custom_colors",
+     "type": "boolean",
+     "format": "switch",
+     "label": "تخصيص ألوان المتجر",
+     "description": "تفعيل الألوان المخصصة أدناه بدل ألوان نظام الألوان · يظهر في: كل صفحات المتجر.",
+     "default": false
+    },
+    {
+     "id": "color_page_bg",
+     "type": "string",
+     "format": "color",
+     "label": "خلفية الصفحات",
+     "description": "لون خلفية كل الصفحات في الوضع الفاتح · يظهر في: كل صفحات المتجر.",
+     "default": "#faf7f2",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_section_bg",
+     "type": "string",
+     "format": "color",
+     "label": "خلفية الأقسام المميزة",
+     "description": "لون الأقسام الملوّنة مثل الآراء والنص مع صورة · يظهر في: الصفحة الرئيسية.",
+     "default": "#f2ece3",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_card_bg",
+     "type": "string",
+     "format": "color",
+     "label": "خلفية البطاقات والنوافذ",
+     "description": "خلفية البطاقات والسلة الجانبية والعرض السريع · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": "#ffffff",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_header_bg",
+     "type": "string",
+     "format": "color",
+     "label": "خلفية رأس الصفحة",
+     "description": "لون شريط الشعار والقائمة · يظهر في: رأس الصفحة في كل الصفحات.",
+     "default": "#faf7f2",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_header_text",
+     "type": "string",
+     "format": "color",
+     "label": "نصوص وأيقونات رأس الصفحة",
+     "description": "لون روابط القائمة والأيقونات · يظهر في: رأس الصفحة في كل الصفحات.",
+     "default": "#1c1917",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_footer_bg",
+     "type": "string",
+     "format": "color",
+     "label": "خلفية التذييل",
+     "description": "لون خلفية التذييل عند اختيار «ألوان مخصصة» في لون التذييل · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "default": "#1c1917",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_footer_text",
+     "type": "string",
+     "format": "color",
+     "label": "نصوص التذييل",
+     "description": "لون نصوص وروابط التذييل · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "default": "#faf7f2",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_heading",
+     "type": "string",
+     "format": "color",
+     "label": "لون العناوين",
+     "description": "لون عناوين الأقسام والمنتجات · يظهر في: كل صفحات المتجر.",
+     "default": "#1c1917",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_text",
+     "type": "string",
+     "format": "color",
+     "label": "لون النصوص",
+     "description": "لون النصوص الأساسية · يظهر في: كل صفحات المتجر.",
+     "default": "#1c1917",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_muted",
+     "type": "string",
+     "format": "color",
+     "label": "لون النصوص الثانوية",
+     "description": "لون الأوصاف والنصوص الصغيرة · يظهر في: كل صفحات المتجر.",
+     "default": "#6b625a",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_sale",
+     "type": "string",
+     "format": "color",
+     "label": "لون السعر المخفض وشارة الخصم",
+     "description": "لون السعر بعد الخصم وشارة النسبة · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": "#a3261b",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "color_badge_bg",
+     "type": "string",
+     "format": "color",
+     "label": "خلفية الشارات",
+     "description": "خلفية شارات مثل «الأكثر مبيعاً» على صور المنتجات · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": "#ffffff",
+     "when": "custom_colors = true"
+    },
+    {
+     "id": "dark_page_bg",
+     "type": "string",
+     "format": "color",
+     "label": "الوضع الداكن: خلفية الصفحات",
+     "description": "تُستخدم عند ظهور الوضع الداكن · يظهر في: كل صفحات المتجر.",
+     "default": "#0f0e0d",
+     "when": "custom_colors = true, color_mode != light"
+    },
+    {
+     "id": "dark_card_bg",
+     "type": "string",
+     "format": "color",
+     "label": "الوضع الداكن: خلفية البطاقات",
+     "description": "تُستخدم عند ظهور الوضع الداكن · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": "#1a1816",
+     "when": "custom_colors = true, color_mode != light"
+    },
+    {
+     "id": "dark_header_bg",
+     "type": "string",
+     "format": "color",
+     "label": "الوضع الداكن: رأس الصفحة",
+     "description": "تُستخدم عند ظهور الوضع الداكن · يظهر في: رأس الصفحة في كل الصفحات.",
+     "default": "#0f0e0d",
+     "when": "custom_colors = true, color_mode != light"
+    },
+    {
+     "id": "dark_footer_bg",
+     "type": "string",
+     "format": "color",
+     "label": "الوضع الداكن: التذييل",
+     "description": "تُستخدم عند ظهور الوضع الداكن · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "default": "#000000",
+     "when": "custom_colors = true, color_mode != light"
+    },
+    {
+     "id": "dark_heading",
+     "type": "string",
+     "format": "color",
+     "label": "الوضع الداكن: العناوين",
+     "description": "تُستخدم عند ظهور الوضع الداكن · يظهر في: كل صفحات المتجر.",
+     "default": "#f3ede4",
+     "when": "custom_colors = true, color_mode != light"
+    },
+    {
+     "id": "dark_text",
+     "type": "string",
+     "format": "color",
+     "label": "الوضع الداكن: النصوص",
+     "description": "تُستخدم عند ظهور الوضع الداكن · يظهر في: كل صفحات المتجر.",
+     "default": "#e8e0d5",
+     "when": "custom_colors = true, color_mode != light"
+    }
+   ]
+  },
+  {
+   "id": "announcement",
+   "title": "شريط الإعلانات",
+   "guide": {
+    "head": "طريقة الاستخدام: شريط الإعلانات",
+    "steps": [
+     "تفعيل الشريط وكتابة رسالة أو أكثر، ولكل رسالة رابط اختياري.",
+     "اختيار طريقة العرض: رسالة تلو الأخرى أو شريط متحرك متصل.",
+     "اختيار لون الخلفية والنص."
+    ],
+    "tip": "💡 يظهر أعلى كل الصفحات، ويمكن للزائر إغلاقه طوال زيارته.",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "announcement_enabled",
+     "type": "boolean",
+     "format": "switch",
+     "label": "شريط الإعلانات",
+     "description": "شريط رفيع أعلى الصفحة لرسائل قصيرة مثل الشحن المجاني · يظهر في: رأس الصفحة في كل الصفحات.",
+     "default": true
+    },
+    {
+     "id": "announcement_items",
+     "type": "collection",
+     "format": "collection",
+     "label": "رسائل الشريط",
+     "description": "الرسائل المعروضة بالتناوب أو كشريط متحرك · يظهر في: رأس الصفحة في كل الصفحات.",
+     "fields": [
+      {
+       "id": "text",
+       "type": "string",
+       "format": "text",
+       "label": "النص"
+      },
+      {
+       "id": "link",
+       "type": "items",
+       "format": "variable-list",
+       "label": "الرابط (اختياري)"
+      }
+     ],
+     "when": "announcement_enabled = true"
+    },
+    {
+     "id": "announcement_style",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "طريقة العرض",
+     "description": "طريقة ظهور الرسائل · يظهر في: رأس الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "رسالة تلو الأخرى",
+       "value": "rotate"
+      },
+      {
+       "label": "شريط متحرك",
+       "value": "marquee"
+      }
+     ],
+     "default": "رسالة تلو الأخرى",
+     "when": "announcement_enabled = true"
+    },
+    {
+     "id": "announcement_bg",
+     "type": "string",
+     "format": "color",
+     "label": "خلفية الشريط",
+     "description": "لون خلفية شريط الإعلانات · يظهر في: رأس الصفحة في كل الصفحات.",
+     "default": "#1c1917",
+     "when": "announcement_enabled = true"
+    },
+    {
+     "id": "announcement_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون نص الشريط",
+     "description": "لون نصوص شريط الإعلانات · يظهر في: رأس الصفحة في كل الصفحات.",
+     "default": "#faf7f2",
+     "when": "announcement_enabled = true"
+    }
+   ]
+  },
+  {
+   "id": "header",
+   "title": "رأس الصفحة",
+   "guide": {
+    "head": "طريقة الاستخدام: رأس الصفحة",
+    "steps": [
+     "اختيار ترتيب الشعار والقائمة وطريقة التثبيت عند التمرير.",
+     "اختيار الأيقونات الظاهرة (المفضلة، أسماء الأيقونات) ولونها.",
+     "القائمة نفسها تُعدّل من لوحة سلة ← القوائم، وصور القائمة تظهر في القائمة الكبيرة."
+    ],
+    "tip": "💡 ألوان رأس الصفحة نفسها في «ألوان المتجر والوضع الداكن».",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "header_layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "ترتيب رأس الصفحة",
+     "description": "مكان الشعار والقائمة في الشاشات الكبيرة · يظهر في: رأس الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "الشعار في المنتصف والقائمة أسفله",
+       "value": "center"
+      },
+      {
+       "label": "الشعار في البداية والقائمة بجانبه",
+       "value": "start"
+      }
+     ],
+     "default": "الشعار في المنتصف والقائمة أسفله"
+    },
+    {
+     "id": "header_sticky",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "تثبيت رأس الصفحة",
+     "description": "سلوك رأس الصفحة أثناء التمرير · يظهر في: رأس الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "ذكي: يختفي عند النزول ويظهر عند الصعود",
+       "value": "smart"
+      },
+      {
+       "label": "مثبت دائماً",
+       "value": "always"
+      },
+      {
+       "label": "غير مثبت",
+       "value": "off"
+      }
+     ],
+     "default": "ذكي: يختفي عند النزول ويظهر عند الصعود"
+    },
+    {
+     "id": "header_transparent_home",
+     "type": "boolean",
+     "format": "switch",
+     "label": "رأس شفاف فوق الواجهة في الرئيسية",
+     "description": "يظهر الشعار والقائمة فوق صورة الواجهة الأولى ويعود للون الخلفية عند التمرير. مناسب عندما تكون الواجهة أول قسم · يظهر في: الصفحة الرئيسية.",
+     "default": false
+    },
+    {
+     "id": "header_show_wishlist",
+     "type": "boolean",
+     "format": "switch",
+     "label": "أيقونة المفضلة",
+     "description": "أيقونة قلب تفتح صفحة المفضلة مع عدد المنتجات · يظهر في: رأس الصفحة في كل الصفحات.",
+     "default": true
+    },
+    {
+     "id": "header_icon_labels",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "أيقونات رأس الصفحة",
+     "description": "إظهار كلمة صغيرة تحت أيقونات البحث والحساب والمفضلة والسلة في الشاشات الكبيرة · يظهر في: رأس الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "أيقونات فقط",
+       "value": "icons"
+      },
+      {
+       "label": "أيقونات مع أسماء صغيرة",
+       "value": "labels"
+      }
+     ],
+     "default": "أيقونات فقط"
+    },
+    {
+     "id": "header_icon_color",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "لون أيقونات رأس الصفحة",
+     "description": "التباين العالي يختار تلقائياً الأسود أو الأبيض حسب خلفية رأس الصفحة، في الوضع الفاتح والداكن، ويشمل الشريط السفلي في الجوال · يظهر في: رأس الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "تباين عالٍ (أسود على الفاتح، أبيض على الداكن)",
+       "value": "contrast"
+      },
+      {
+       "label": "اللون الرئيسي للمتجر",
+       "value": "accent"
+      },
+      {
+       "label": "لون نص رأس الصفحة",
+       "value": "text"
+      }
+     ],
+     "default": "تباين عالٍ (أسود على الفاتح، أبيض على الداكن)"
+    }
+   ]
+  },
+  {
+   "id": "mobile",
+   "title": "التنقل في الجوال",
+   "guide": {
+    "head": "طريقة الاستخدام: التنقل في الجوال",
+    "steps": [
+     "الشريط السفلي يظهر في الجوال فقط.",
+     "«حسابي» يفتح الطلبات والمفضلة والإشعارات والمحفظة حسب ما يتيحه المتجر، مع اللغة والعملة والمساعدة.",
+     "«التصنيفات» تعرض القائمة الرئيسية كبطاقات بصور القائمة."
+    ],
+    "tip": "💡 إضافة صورة لكل عنصر في القائمة من لوحة سلة تجعل بطاقات التصنيفات أجمل.",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "mobile_nav",
+     "type": "boolean",
+     "format": "switch",
+     "label": "الشريط السفلي في الجوال",
+     "description": "شريط تنقل ثابت أسفل شاشة الجوال. عند إيقافه تظهر القائمة الجانبية وأيقونة السلة في رأس الصفحة بدلاً منه · يظهر في: كل صفحات المتجر.",
+     "default": true
+    },
+    {
+     "id": "mobile_nav_labels",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "أسماء الأيقونات",
+     "description": "إظهار الكلمة تحت كل أيقونة أو تحت الأيقونة النشطة فقط · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "للأيقونة النشطة فقط",
+       "value": "active"
+      },
+      {
+       "label": "لكل الأيقونات",
+       "value": "always"
+      }
+     ],
+     "default": "للأيقونة النشطة فقط",
+     "when": "mobile_nav = true"
+    }
+   ]
+  },
+  {
+   "id": "card",
+   "title": "بطاقة المنتج",
+   "guide": {
+    "head": "طريقة الاستخدام: بطاقة المنتج",
+    "steps": [
+     "اختيار شكل الصورة المناسب للمنتجات: طولي للأزياء ومربع للعطور والمجوهرات.",
+     "اختيار ما يحدث عند المرور: صورة ثانية أو تكبير.",
+     "اختيار مكان زر الإضافة وطريقة اختيار المقاس واللون من البطاقة.",
+     "إظهار أو إخفاء المفضلة والعرض السريع والتقييم والماركة."
+    ],
+    "tip": "💡 الصورة الثانية والفيديو ونقاط الألوان تأتي من صور المنتج وخياراته في لوحة سلة.",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "card_image_ratio",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "شكل الصورة",
+     "description": "نسبة إطار صورة المنتج، وتُستخدم أيضاً في معرض صور صفحة المنتج · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "options": [
+      {
+       "label": "طولية 3:4 (أزياء)",
+       "value": "3-4"
+      },
+      {
+       "label": "طولية 4:5",
+       "value": "4-5"
+      },
+      {
+       "label": "مربعة (عطور ومجوهرات)",
+       "value": "1-1"
+      }
+     ],
+     "default": "طولية 3:4 (أزياء)"
+    },
+    {
+     "id": "card_image_fit",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "ملاءمة الصورة",
+     "description": "«تملأ الإطار» تقص الأطراف، و«كاملة» تُظهر الصورة كلها مع هامش · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "options": [
+      {
+       "label": "تملأ الإطار",
+       "value": "cover"
+      },
+      {
+       "label": "كاملة داخل الإطار",
+       "value": "contain"
+      }
+     ],
+     "default": "تملأ الإطار"
+    },
+    {
+     "id": "card_hover",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عند مرور المؤشر",
+     "description": "ما يحدث لصورة المنتج عند مرور المؤشر في الكمبيوتر · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "options": [
+      {
+       "label": "إظهار الصورة الثانية",
+       "value": "image"
+      },
+      {
+       "label": "تكبير هادئ",
+       "value": "zoom"
+      },
+      {
+       "label": "بدون",
+       "value": "none"
+      }
+     ],
+     "default": "إظهار الصورة الثانية"
+    },
+    {
+     "id": "card_video",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "فيديو المنتج في البطاقة",
+     "description": "يُستخدم أول فيديو MP4 في صور المنتج. الفيديو صامت ولا يُحمَّل إلا عند تشغيله · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "options": [
+      {
+       "label": "يعمل عند مرور المؤشر",
+       "value": "hover"
+      },
+      {
+       "label": "يعمل عند الظهور في الشاشة",
+       "value": "view"
+      },
+      {
+       "label": "لا يعمل",
+       "value": "off"
+      }
+     ],
+     "default": "يعمل عند مرور المؤشر"
+    },
+    {
+     "id": "card_add_button",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "زر الإضافة للسلة",
+     "description": "مكان زر الإضافة السريعة للسلة · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "options": [
+      {
+       "label": "شريط فوق الصورة",
+       "value": "overlay"
+      },
+      {
+       "label": "زر أسفل السعر",
+       "value": "below"
+      },
+      {
+       "label": "أيقونة + على الصورة",
+       "value": "icon"
+      },
+      {
+       "label": "بدون زر",
+       "value": "none"
+      }
+     ],
+     "default": "شريط فوق الصورة"
+    },
+    {
+     "id": "card_options",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "اختيار المقاس واللون من البطاقة",
+     "description": "للمنتجات ذات الخيارات: شريط أنيق باختيارات المقاس واللون للإضافة دون فتح صفحة المنتج. الخيارات المعقدة تفتح العرض السريع · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "options": [
+      {
+       "label": "شريط مقاسات وألوان فوق الصورة",
+       "value": "bar"
+      },
+      {
+       "label": "فتح العرض السريع",
+       "value": "quickview"
+      },
+      {
+       "label": "بدون",
+       "value": "off"
+      }
+     ],
+     "default": "شريط مقاسات وألوان فوق الصورة"
+    },
+    {
+     "id": "card_swatches",
+     "type": "boolean",
+     "format": "switch",
+     "label": "نقاط الألوان تحت السعر",
+     "description": "دوائر صغيرة بألوان المنتج المتوفرة، وعند المرور عليها تتغير الصورة · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": true
+    },
+    {
+     "id": "card_show_wishlist",
+     "type": "boolean",
+     "format": "switch",
+     "label": "زر المفضلة",
+     "description": "قلب على صورة المنتج لإضافته للمفضلة · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": true
+    },
+    {
+     "id": "card_show_quick_view",
+     "type": "boolean",
+     "format": "switch",
+     "label": "زر العرض السريع",
+     "description": "أيقونة عين تفتح تفاصيل المنتج في نافذة دون مغادرة الصفحة · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": true
+    },
+    {
+     "id": "card_show_rating",
+     "type": "boolean",
+     "format": "switch",
+     "label": "تقييم النجوم",
+     "description": "متوسط تقييم المنتج وعدد التقييمات · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": false
+    },
+    {
+     "id": "card_show_brand",
+     "type": "boolean",
+     "format": "switch",
+     "label": "اسم الماركة فوق اسم المنتج",
+     "description": "سطر صغير باسم الماركة عند توفرها · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": true
+    },
+    {
+     "id": "card_sale_badge",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "شارة التخفيض",
+     "description": "طريقة عرض الخصم على صورة المنتج · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "options": [
+      {
+       "label": "نسبة الخصم (-20%)",
+       "value": "percent"
+      },
+      {
+       "label": "مبلغ التوفير",
+       "value": "amount"
+      },
+      {
+       "label": "كلمة «تخفيض»",
+       "value": "label"
+      }
+     ],
+     "default": "نسبة الخصم (-20%)"
+    },
+    {
+     "id": "card_text_align",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "محاذاة النص",
+     "description": "محاذاة الاسم والسعر تحت الصورة · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "options": [
+      {
+       "label": "بداية السطر",
+       "value": "start"
+      },
+      {
+       "label": "في المنتصف",
+       "value": "center"
+      }
+     ],
+     "default": "بداية السطر"
+    },
+    {
+     "id": "notify_when_available_in_card",
+     "type": "boolean",
+     "format": "switch",
+     "label": "زر «إعلامي عند التوفر» للمنتجات النافدة",
+     "description": "بدل زر الإضافة، يتيح طلب إشعار عند توفر المنتج · يظهر في: كل بطاقات المنتجات (الرئيسية، التصنيفات، المنتجات المشابهة).",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "listing",
+   "title": "صفحات التصنيفات والبحث",
+   "guide": {
+    "head": "طريقة الاستخدام: صفحات المنتجات والتصنيفات",
+    "steps": [
+     "تنطبق على صفحات التصنيفات والعروض ونتائج البحث والماركات.",
+     "اختيار عدد البطاقات في الصف للكمبيوتر وللجوال.",
+     "اختيار مكان الفلاتر: عمود جانبي ثابت أو نافذة تُفتح بزر.",
+     "شكل البطاقة نفسها (الصورة، الأزرار، المقاسات) يُضبط من مجموعة «بطاقة المنتج»."
+    ],
+    "tip": "💡 الفلاتر تظهر حسب خيارات المنتجات في المتجر (المقاس، اللون، السعر).",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "products_per_row",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عدد المنتجات في الصف (كمبيوتر)",
+     "description": "عدد البطاقات في كل صف على الشاشات الكبيرة · يظهر في: صفحات التصنيفات والعروض والبحث.",
+     "options": [
+      {
+       "label": "3",
+       "value": "3"
+      },
+      {
+       "label": "4",
+       "value": "4"
+      },
+      {
+       "label": "5",
+       "value": "5"
+      }
+     ],
+     "default": "4"
+    },
+    {
+     "id": "products_per_row_mobile",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عدد المنتجات في الصف (جوال)",
+     "description": "عدد البطاقات في كل صف على الجوال · يظهر في: صفحات التصنيفات والعروض والبحث.",
+     "options": [
+      {
+       "label": "1",
+       "value": "1"
+      },
+      {
+       "label": "2",
+       "value": "2"
+      }
+     ],
+     "default": "2"
+    },
+    {
+     "id": "filters_layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عرض الفلاتر",
+     "description": "مكان فلاتر المقاس واللون والسعر · يظهر في: صفحات التصنيفات والعروض والبحث.",
+     "options": [
+      {
+       "label": "عمود جانبي",
+       "value": "sidebar"
+      },
+      {
+       "label": "نافذة جانبية عند الطلب",
+       "value": "drawer"
+      }
+     ],
+     "default": "عمود جانبي"
+    },
+    {
+     "id": "product_index_show_breadcrumbs",
+     "type": "boolean",
+     "format": "switch",
+     "label": "مسار التنقل",
+     "description": "سطر «الرئيسية › التصنيف» أعلى الصفحة · يظهر في: صفحات التصنيفات والعروض والبحث.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "title": "صفحة المنتج",
+   "guide": {
+    "head": "طريقة الاستخدام: صفحة المنتج",
+    "steps": [
+     "اختيار طريقة عرض الصور.",
+     "كتابة مزايا قصيرة تظهر تحت زر الشراء.",
+     "إضافة معلومات ثابتة مثل الشحن والاسترجاع كقوائم منسدلة."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "product_gallery_layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "عرض صور المنتج",
+     "description": "طريقة عرض صور وفيديوهات المنتج · يظهر في: صفحة المنتج.",
+     "options": [
+      {
+       "label": "صورة كبيرة مع مصغرات",
+       "value": "thumbs"
+      },
+      {
+       "label": "شبكة صور تحريرية (كمبيوتر)",
+       "value": "grid"
+      },
+      {
+       "label": "شرائح",
+       "value": "slider"
+      }
+     ],
+     "default": "صورة كبيرة مع مصغرات"
+    },
+    {
+     "id": "product_features",
+     "type": "collection",
+     "format": "collection",
+     "label": "مزايا تحت زر الشراء",
+     "description": "سطور قصيرة تطمئن العميل قبل الشراء · يظهر في: صفحة المنتج.",
+     "fields": [
+      {
+       "id": "icon",
+       "type": "string",
+       "format": "icon",
+       "label": "الأيقونة",
+       "default": "sicon-shipping-fast"
+      },
+      {
+       "id": "title",
+       "type": "string",
+       "format": "text",
+       "label": "النص"
+      }
+     ]
+    },
+    {
+     "id": "product_info_tabs",
+     "type": "collection",
+     "format": "collection",
+     "label": "معلومات إضافية (قوائم منسدلة)",
+     "description": "معلومات ثابتة لكل المنتجات مثل الشحن والإرجاع والعناية · يظهر في: صفحة المنتج.",
+     "fields": [
+      {
+       "id": "title",
+       "type": "string",
+       "format": "text",
+       "label": "العنوان"
+      },
+      {
+       "id": "text",
+       "type": "string",
+       "format": "textarea",
+       "label": "النص"
+      }
+     ]
+    },
+    {
+     "id": "sticky_add_to_cart",
+     "type": "boolean",
+     "format": "switch",
+     "label": "شريط شراء ثابت عند التمرير",
+     "description": "شريط بالسعر وزر الشراء يبقى ظاهراً أسفل الشاشة · يظهر في: صفحة المنتج.",
+     "default": true
+    },
+    {
+     "id": "recently_viewed",
+     "type": "boolean",
+     "format": "switch",
+     "label": "منتجات شوهدت مؤخراً",
+     "description": "صف بالمنتجات التي شوهدت سابقاً (يُحفظ في متصفح الزائر فقط) · يظهر في: صفحة المنتج.",
+     "default": true
+    },
+    {
+     "id": "show_tags",
+     "type": "boolean",
+     "format": "switch",
+     "label": "وسوم المنتج",
+     "description": "روابط الوسوم أسفل وصف المنتج · يظهر في: صفحة المنتج.",
+     "default": true
+    },
+    {
+     "id": "product_show_breadcrumbs",
+     "type": "boolean",
+     "format": "switch",
+     "label": "مسار التنقل",
+     "description": "سطر «الرئيسية › التصنيف › المنتج» أعلى الصفحة · يظهر في: صفحة المنتج.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "title": "السلة",
+   "guide": {
+    "head": "طريقة الاستخدام: السلة",
+    "steps": [
+     "اختيار ما تفتحه أيقونة السلة: سلة جانبية أو صفحة السلة.",
+     "تحديد مبلغ الشحن المجاني لإظهار شريط التقدّم (أو تفعيله من إعدادات الشحن في سلة).",
+     "اختيار منتجات مقترحة تظهر داخل السلة."
+    ],
+    "tip": "",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "cart_style",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "أيقونة السلة تفتح",
+     "description": "ما يحدث عند الضغط على أيقونة السلة في رأس الصفحة · يظهر في: السلة الجانبية وصفحة السلة.",
+     "options": [
+      {
+       "label": "سلة جانبية سريعة",
+       "value": "drawer"
+      },
+      {
+       "label": "صفحة السلة",
+       "value": "page"
+      }
+     ],
+     "default": "سلة جانبية سريعة"
+    },
+    {
+     "id": "open_cart_on_add",
+     "type": "boolean",
+     "format": "switch",
+     "label": "فتح السلة الجانبية بعد الإضافة",
+     "description": "تنفتح السلة الجانبية تلقائياً بعد إضافة أي منتج · يظهر في: السلة الجانبية وصفحة السلة.",
+     "default": true,
+     "when": "cart_style = drawer"
+    },
+    {
+     "id": "free_shipping_threshold",
+     "type": "number",
+     "format": "integer",
+     "label": "حد الشحن المجاني (0 لإخفاء الشريط)",
+     "description": "شريط تقدّم يوضح المبلغ المتبقي للشحن المجاني. عند تفعيل شريط سلة نفسه من إعدادات الشحن يُستخدم بدلاً منه · يظهر في: السلة الجانبية وصفحة السلة.",
+     "default": 0
+    },
+    {
+     "id": "cart_upsell_products",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "منتجات مقترحة في السلة",
+     "description": "منتجات تُقترح داخل السلة لإكمال الطلب · يظهر في: السلة الجانبية وصفحة السلة.",
+     "options": []
+    },
+    {
+     "id": "enable_add_product_toast",
+     "type": "boolean",
+     "format": "switch",
+     "label": "إشعار منبثق بعد الإضافة للسلة",
+     "description": "إشعار صغير بعد الإضافة. لا يظهر عندما تنفتح السلة الجانبية تلقائياً · يظهر في: السلة الجانبية وصفحة السلة.",
+     "default": false
+    }
+   ]
+  },
+  {
+   "id": "footer",
+   "title": "التذييل",
+   "guide": {
+    "head": "طريقة الاستخدام: التذييل",
+    "steps": [
+     "اختيار التصميم: كلاسيكي بأعمدة، أو تحريري بعبارة كبيرة واسم المتجر بخط عريض.",
+     "اختيار لون التذييل.",
+     "للتصميم التحريري: كتابة العبارة واختيار اسم المتجر أو الشعار في الأسفل.",
+     "لإظهار النشرة البريدية: لصق رابط نموذج الاشتراك من خدمة البريد."
+    ],
+    "tip": "💡 روابط التذييل تُعدّل من لوحة سلة ← القوائم ← قائمة التذييل.",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "footer_layout",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "تصميم التذييل",
+     "description": "شكل أسفل كل الصفحات. التحريري يناسب متاجر الأزياء والمجوهرات · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "كلاسيكي: أعمدة منظمة",
+       "value": "classic"
+      },
+      {
+       "label": "تحريري: عبارة كبيرة واسم المتجر بخط عريض",
+       "value": "editorial"
+      }
+     ],
+     "default": "كلاسيكي: أعمدة منظمة"
+    },
+    {
+     "id": "footer_style",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "لون التذييل",
+     "description": "لون خلفية التذييل ونصوصه · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "داكن",
+       "value": "dark"
+      },
+      {
+       "label": "فاتح",
+       "value": "light"
+      },
+      {
+       "label": "بلون المتجر",
+       "value": "accent"
+      },
+      {
+       "label": "ألوان مخصصة (من ألوان المتجر)",
+       "value": "custom"
+      }
+     ],
+     "default": "داكن"
+    },
+    {
+     "id": "footer_tagline",
+     "type": "string",
+     "format": "text",
+     "label": "العبارة الكبيرة",
+     "description": "سطر بخط العناوين أعلى التذييل. يُترك فارغاً لاستخدام وصف المتجر · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "when": "footer_layout = editorial"
+    },
+    {
+     "id": "footer_wordmark",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "أسفل التذييل",
+     "description": "توقيع كبير بعرض الصفحة قبل سطر الحقوق، يتدرج من لون النص إلى لون ثانٍ · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "اسم المتجر بخط عريض",
+       "value": "name"
+      },
+      {
+       "label": "شعار المتجر كبيراً",
+       "value": "logo"
+      },
+      {
+       "label": "بدون",
+       "value": "off"
+      }
+     ],
+     "default": "اسم المتجر بخط عريض",
+     "when": "footer_layout = editorial"
+    },
+    {
+     "id": "footer_wordmark_fade",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "لون تدرج اسم المتجر",
+     "description": "اللون الذي يتدرج إليه اسم المتجر في أسفل التذييل · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "options": [
+      {
+       "label": "لون المتجر",
+       "value": "primary"
+      },
+      {
+       "label": "لون مخصص",
+       "value": "custom"
+      }
+     ],
+     "default": "لون المتجر",
+     "when": "footer_layout = editorial, footer_wordmark = name"
+    },
+    {
+     "id": "footer_wordmark_color",
+     "type": "string",
+     "format": "color",
+     "label": "اللون المخصص للتدرج",
+     "description": "يظهر في الجزء السفلي من اسم المتجر · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "default": "#b08d57",
+     "when": "footer_layout = editorial, footer_wordmark = name, footer_wordmark_fade = custom"
+    },
+    {
+     "id": "newsletter_title",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان النشرة البريدية",
+     "description": "العنوان بجانب حقل البريد · يظهر في: تذييل الصفحة في كل الصفحات.",
+     "default": "الجديد والعروض أولاً بأول"
+    },
+    {
+     "id": "newsletter_action",
+     "type": "string",
+     "format": "url",
+     "label": "رابط نموذج الاشتراك (Mailchimp أو غيره)",
+     "description": "رابط action لنموذج الاشتراك من خدمة البريد. يُترك فارغاً لإخفاء النشرة · يظهر في: تذييل الصفحة في كل الصفحات."
+    }
+   ]
+  },
+  {
+   "id": "floating",
+   "title": "أزرار التواصل العائمة",
+   "guide": {
+    "head": "طريقة الاستخدام: أزرار التواصل العائمة",
+    "steps": [
+     "إضافة رقم واتساب مع رمز الدولة لإظهار زر التواصل.",
+     "اختيار الحافة التي يظهر عندها الزر.",
+     "تفعيل زر العودة للأعلى عند الرغبة."
+    ],
+    "tip": "💡 في الجوال ترتفع الأزرار فوق الشريط السفلي تلقائياً.",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "whatsapp_number",
+     "type": "string",
+     "format": "text",
+     "label": "رقم واتساب (مع رمز الدولة)",
+     "description": "زر واتساب عائم في كل الصفحات. يُترك فارغاً لإخفائه · يظهر في: كل صفحات المتجر."
+    },
+    {
+     "id": "whatsapp_position",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "مكان زر واتساب",
+     "description": "الحافة التي يظهر عندها زر واتساب · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "نهاية الشاشة",
+       "value": "end"
+      },
+      {
+       "label": "بداية الشاشة",
+       "value": "start"
+      }
+     ],
+     "default": "نهاية الشاشة"
+    },
+    {
+     "id": "back_to_top",
+     "type": "boolean",
+     "format": "switch",
+     "label": "زر العودة للأعلى",
+     "description": "زر يظهر بعد التمرير للرجوع لأعلى الصفحة · يظهر في: كل صفحات المتجر.",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "marketing",
+   "title": "أدوات تسويقية",
+   "guide": {
+    "head": "طريقة الاستخدام: أدوات تسويقية",
+    "steps": [
+     "إنشاء أكواد الخصم أولاً من لوحة سلة ← التسويق ← كوبونات الخصم.",
+     "«اكشط واربح»: كتابة الجوائز وفرصة كل جائزة ومكان الظهور وتكراره.",
+     "«الكوبون المنزلق»: كتابة الخصم والكود واختيار جهة الظهور وموعد الانتهاء."
+    ],
+    "tip": "💡 يظهر كل منهما بعد تحميل الصفحة فلا يؤثر على سرعتها.",
+    "body": ""
+   },
+   "settings": []
+  },
+  {
+   "id": "scratch",
+   "title": "اكشط واربح",
+   "guide": null,
+   "settings": [
+    {
+     "id": "scratch_popup",
+     "type": "boolean",
+     "format": "switch",
+     "label": "نافذة «اكشط واربح»",
+     "description": "نافذة منبثقة ببطاقة تُكشط لكشف جائزة (كود خصم). يحصل كل زائر على جائزة واحدة ثابتة · يظهر في: كل صفحات المتجر.",
+     "default": false
+    },
+    {
+     "id": "scratch_title",
+     "type": "string",
+     "format": "text",
+     "label": "عنوان النافذة",
+     "description": "العنوان أعلى البطاقة · يظهر في: كل صفحات المتجر.",
+     "default": "اكشط واربح",
+     "when": "scratch_popup = true"
+    },
+    {
+     "id": "scratch_text",
+     "type": "string",
+     "format": "text",
+     "label": "نص قصير",
+     "description": "سطر يشرح الفكرة · يظهر في: كل صفحات المتجر.",
+     "default": "هدية بانتظارك! كشط المربع يكشف الجائزة.",
+     "when": "scratch_popup = true"
+    },
+    {
+     "id": "scratch_prizes",
+     "type": "collection",
+     "format": "collection",
+     "label": "الجوائز",
+     "description": "الجوائز وفرصة ظهور كل منها. مجموع الفرص لا يلزم أن يساوي 100 · يظهر في: كل صفحات المتجر.",
+     "fields": [
+      {
+       "id": "label",
+       "type": "string",
+       "format": "text",
+       "label": "نص الجائزة",
+       "description": "مثل: خصم 15% أو شحن مجاني."
+      },
+      {
+       "id": "code",
+       "type": "string",
+       "format": "text",
+       "label": "كود الخصم (اختياري)"
+      },
+      {
+       "id": "chance",
+       "type": "number",
+       "format": "integer",
+       "label": "فرصة الظهور (%)",
+       "default": 25
+      },
+      {
+       "id": "lose",
+       "type": "boolean",
+       "format": "switch",
+       "label": "بطاقة «حظ أوفر» بلا كود",
+       "description": "تُظهر رسالة تشجيعية بدل الكود.",
+       "default": false
+      }
+     ],
+     "when": "scratch_popup = true"
+    },
+    {
+     "id": "scratch_foil",
+     "type": "string",
+     "format": "color",
+     "label": "لون طبقة الكشط",
+     "description": "لون الطبقة التي تُكشط · يظهر في: كل صفحات المتجر.",
+     "default": "#c9a96e",
+     "when": "scratch_popup = true"
+    },
+    {
+     "id": "scratch_delay",
+     "type": "number",
+     "format": "integer",
+     "label": "الظهور بعد (ثوانٍ)",
+     "description": "مدة الانتظار قبل ظهور النافذة · يظهر في: كل صفحات المتجر.",
+     "default": 8,
+     "when": "scratch_popup = true"
+    },
+    {
+     "id": "scratch_pages",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "مكان الظهور",
+     "description": "الصفحات التي قد تظهر فيها النافذة · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "الصفحة الرئيسية فقط",
+       "value": "home"
+      },
+      {
+       "label": "كل الصفحات",
+       "value": "all"
+      }
+     ],
+     "default": "الصفحة الرئيسية فقط",
+     "when": "scratch_popup = true"
+    },
+    {
+     "id": "scratch_frequency",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "تكرار الظهور",
+     "description": "عدد مرات ظهور النافذة للزائر نفسه · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "مرة واحدة لكل زائر",
+       "value": "once"
+      },
+      {
+       "label": "مرة في كل زيارة",
+       "value": "session"
+      },
+      {
+       "label": "مرة كل أسبوع",
+       "value": "week"
+      }
+     ],
+     "default": "مرة واحدة لكل زائر",
+     "when": "scratch_popup = true"
+    }
+   ]
+  },
+  {
+   "id": "coupon",
+   "title": "الكوبون المنزلق",
+   "guide": null,
+   "settings": [
+    {
+     "id": "coupon_slide",
+     "type": "boolean",
+     "format": "switch",
+     "label": "كوبون منزلق من جانب الشاشة",
+     "description": "لسان صغير على حافة الشاشة يُفتح على شكل تذكرة فيها كود الخصم وزر نسخ · يظهر في: كل صفحات المتجر.",
+     "default": false
+    },
+    {
+     "id": "coupon_side",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "الجهة",
+     "description": "الحافة التي يظهر منها الكوبون · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "بداية الشاشة",
+       "value": "start"
+      },
+      {
+       "label": "نهاية الشاشة",
+       "value": "end"
+      }
+     ],
+     "default": "بداية الشاشة",
+     "when": "coupon_slide = true"
+    },
+    {
+     "id": "coupon_title",
+     "type": "string",
+     "format": "text",
+     "label": "العنوان",
+     "description": "سطر صغير أعلى التذكرة · يظهر في: كل صفحات المتجر.",
+     "default": "هدية لك",
+     "when": "coupon_slide = true"
+    },
+    {
+     "id": "coupon_discount",
+     "type": "string",
+     "format": "text",
+     "label": "نص الخصم",
+     "description": "يظهر على اللسان وعلى التذكرة · يظهر في: كل صفحات المتجر.",
+     "default": "خصم 15%",
+     "when": "coupon_slide = true"
+    },
+    {
+     "id": "coupon_code",
+     "type": "string",
+     "format": "text",
+     "label": "كود الخصم",
+     "description": "الكود الذي يُنسخ بضغطة · يظهر في: كل صفحات المتجر.",
+     "default": "RIED15",
+     "when": "coupon_slide = true"
+    },
+    {
+     "id": "coupon_ends_at",
+     "type": "string",
+     "format": "datetime",
+     "label": "ينتهي في (اختياري)",
+     "description": "يختفي الكوبون تلقائياً بعد هذا الموعد، ويظهر عداد تنازلي قبله · يظهر في: كل صفحات المتجر.",
+     "when": "coupon_slide = true"
+    },
+    {
+     "id": "coupon_bg",
+     "type": "string",
+     "format": "color",
+     "label": "لون التذكرة",
+     "description": "خلفية اللسان والتذكرة · يظهر في: كل صفحات المتجر.",
+     "default": "#1c1917",
+     "when": "coupon_slide = true"
+    },
+    {
+     "id": "coupon_color",
+     "type": "string",
+     "format": "color",
+     "label": "لون نص التذكرة",
+     "description": "لون النصوص على التذكرة · يظهر في: كل صفحات المتجر.",
+     "default": "#faf7f2",
+     "when": "coupon_slide = true"
+    },
+    {
+     "id": "coupon_delay",
+     "type": "number",
+     "format": "integer",
+     "label": "الظهور بعد (ثوانٍ)",
+     "description": "مدة الانتظار قبل ظهور اللسان · يظهر في: كل صفحات المتجر.",
+     "default": 4,
+     "when": "coupon_slide = true"
+    }
+   ]
+  },
+  {
+   "id": "loader",
+   "title": "شاشة التحميل والتنقل",
+   "guide": {
+    "head": "طريقة الاستخدام: شاشة التحميل",
+    "steps": [
+     "اختيار شكل الشاشة، أو «بدون» لإخفائها.",
+     "رفع صورة خاصة بها، وإلا يُستخدم شعار المتجر.",
+     "تحديد ظهورها في أول تحميل لكل زيارة أو مع كل تحميل كامل."
+    ],
+    "tip": "💡 تختفي فور جاهزية الصفحة وبحد أقصى ثانية وربع.",
+    "body": ""
+   },
+   "settings": [
+    {
+     "id": "loader_style",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "شكل شاشة التحميل",
+     "description": "التصميم الذي يظهر أثناء التحميل الأول · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "بدون",
+       "value": "off"
+      },
+      {
+       "label": "الشعار بنبض هادئ",
+       "value": "logo"
+      },
+      {
+       "label": "الحرف الأول داخل حلقة",
+       "value": "ring"
+      },
+      {
+       "label": "ستارة تنفتح من المنتصف",
+       "value": "curtain"
+      }
+     ],
+     "default": "بدون"
+    },
+    {
+     "id": "loader_logo",
+     "type": "string",
+     "format": "image",
+     "label": "صورة شاشة التحميل (اختيارية)",
+     "description": "تحل محل شعار المتجر في شاشة التحميل. يُفضَّل شعار بخلفية شفافة · يظهر في: كل صفحات المتجر.",
+     "when": "loader_style != off"
+    },
+    {
+     "id": "loader_scope",
+     "type": "items",
+     "format": "dropdown-list",
+     "label": "متى تظهر",
+     "description": "التنقل داخل المتجر لا يعيد شاشة التحميل في الحالتين · يظهر في: كل صفحات المتجر.",
+     "options": [
+      {
+       "label": "أول تحميل في كل زيارة",
+       "value": "session"
+      },
+      {
+       "label": "كل تحميل كامل للصفحة",
+       "value": "always"
+      }
+     ],
+     "default": "أول تحميل في كل زيارة",
+     "when": "loader_style != off"
+    },
+    {
+     "id": "nav_progress",
+     "type": "boolean",
+     "format": "switch",
+     "label": "شريط تقدّم عند التنقل",
+     "description": "خط رفيع بلون المتجر أعلى الصفحة أثناء الانتقال بين الصفحات · يظهر في: كل صفحات المتجر.",
+     "default": true
+    }
+   ]
+  }
+ ]
+}

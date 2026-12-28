@@ -1,0 +1,73 @@
+{
+  "style": [
+    ["style-editorial", "خط العناوين «كلاسيكي أنيق (نسخ)»", "Heading font “Classic elegant (Naskh)”"],
+    ["style-modern", "خط العناوين «عصري (كوفي)»", "Heading font “Modern (Kufi)”"],
+    ["style-round", "زوايا دائرية وأزرار كبسولة", "Round corners and pill buttons"],
+    ["style-sharp", "زوايا حادة", "Sharp corners"]
+  ],
+  "colors": [
+    ["colors-dark-d", "الوضع الداكن على الكمبيوتر", "Dark mode on desktop"],
+    ["colors-dark-m", "الوضع الداكن على الجوال", "Dark mode on phones"],
+    ["colors-dark-product", "صفحة المنتج في الوضع الداكن", "The product page in dark mode"],
+    ["colors-dark-footer", "التذييل في الوضع الداكن", "The footer in dark mode"]
+  ],
+  "announcement": [
+    ["announce-rotate", "رسالة تلو الأخرى", "One message after another"],
+    ["announce-marquee", "شريط متحرك متصل بخلفية مخصصة", "A continuous scrolling strip with a custom background"]
+  ],
+  "header": [
+    ["header-center", "الشعار في المنتصف والقائمة أسفله", "Logo centred, menu below it"],
+    ["header-start", "الشعار في البداية والقائمة بجانبه", "Logo at the start, menu beside it"],
+    ["header-labels", "أيقونات مع أسماء صغيرة", "Icons with small labels"],
+    ["header-transparent", "رأس شفاف فوق الواجهة الرئيسية", "Transparent header over the home hero"],
+    ["header-m", "رأس الصفحة على الجوال", "The header on phones"]
+  ],
+  "mobile": [
+    ["mobile-nav", "الشريط السفلي في الجوال", "The mobile bottom bar"],
+    ["mobile-labels", "أسماء كل الأيقونات", "Labels on all icons"]
+  ],
+  "card": [
+    ["card-default", "البطاقة الافتراضية: طولية 3:4 وشريط الإضافة فوق الصورة", "The default card: portrait 3:4 with the add bar over the image"],
+    ["card-hover", "عند مرور المؤشر: الصورة الثانية وشريط المقاسات والألوان", "On hover: the second image and the size and colour bar"],
+    ["card-below", "مربعة، كاملة داخل الإطار، زر أسفل السعر ونص في المنتصف", "Square, whole image, button under the price and centred text"],
+    ["card-icon", "طولية 4:5 مع أيقونة + وشارة «تخفيض»", "Portrait 4:5 with a + icon and a “Sale” badge"],
+    ["card-m", "البطاقات على الجوال", "Cards on phones"]
+  ],
+  "listing": [
+    ["listing-sidebar", "الفلاتر في عمود جانبي", "Filters in a side column"],
+    ["listing-drawer", "ثلاث بطاقات في الصف والفلاتر عند الطلب", "Three cards per row, filters on demand"],
+    ["listing-m", "صفحة التصنيف على الجوال", "A category page on phones"]
+  ],
+  "product": [
+    ["product-thumbs", "صورة كبيرة مع مصغرات", "Large image with thumbnails"],
+    ["product-grid", "شبكة صور تحريرية", "Editorial image grid"],
+    ["product-slider", "شرائح", "Slides"],
+    ["product-m", "صفحة المنتج على الجوال", "The product page on phones"],
+    ["product-sticky-m", "شريط الشراء الثابت عند التمرير", "The sticky buy bar while scrolling"]
+  ],
+  "cart": [
+    ["cart-drawer", "السلة الجانبية بعد الإضافة", "The cart drawer after adding"],
+    ["cart-page", "صفحة السلة", "The cart page"]
+  ],
+  "footer": [
+    ["footer-editorial", "التذييل التحريري الداكن واسم المتجر المتدرج", "The dark editorial footer with the fading store name"],
+    ["footer-editorial-light", "التذييل التحريري الفاتح", "The light editorial footer"],
+    ["footer-classic", "التذييل الكلاسيكي بأعمدة", "The classic footer with columns"],
+    ["footer-m", "التذييل على الجوال", "The footer on phones"]
+  ],
+  "floating": [
+    ["floating-d", "زر واتساب وزر العودة للأعلى", "The WhatsApp and back-to-top buttons"],
+    ["floating-m", "على الجوال فوق الشريط السفلي", "On phones, above the bottom bar"]
+  ],
+  "marketing": [
+    ["scratch-popup", "نافذة «اكشط واربح»", "The “Scratch & win” popup"],
+    ["scratch-popup-m", "«اكشط واربح» على الجوال", "“Scratch & win” on phones"],
+    ["coupon-tab", "لسان الكوبون المنزلق على حافة الشاشة", "The sliding coupon’s tab on the edge of the screen"],
+    ["coupon-open", "تذكرة الكوبون بعد فتحها", "The coupon ticket once opened"]
+  ],
+  "loader": [
+    ["loader-logo", "الشعار بنبض هادئ", "Logo with a calm pulse"],
+    ["loader-ring", "الحرف الأول داخل حلقة", "First letter inside a ring"],
+    ["loader-curtain", "ستارة تنفتح من المنتصف", "Curtain opening from the centre"]
+  ]
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product card · Ried docs</title>
+<meta name="description" content="The product card across the store: image shape, what happens on hover, video, the add button, choosing size and colour, badges and rating.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ar" href="../../ar/settings/card.html">
+</head>
+<body>
+<a class="skip" href="#main" style="position:absolute;inset-inline-start:-9999px">Skip to content</a>
+<header class="top">
+<button class="icon-btn menu-btn" data-action="menu" aria-label="Menu">☰</button>
+<a class="brand" href="../../en/index.html">Ried <small>Documentation</small></a>
+<nav>
+<a class="hide-sm" href="../../en/getting-started.html">Start</a>
+<a class="hide-sm" href="../../en/blog/why-ried.html">Blog</a>
+<button class="icon-btn" data-action="theme" aria-label="Light or dark mode">◐</button>
+<a class="lang" href="../../ar/settings/card.html" hreflang="ar" lang="ar">العربية</a>
+</nav>
+</header>
+<div class="layout">
+<aside class="side" aria-label="Guide">
+<h4>Start</h4>
+<a href="../../en/index.html">Overview</a>
+<a href="../../en/getting-started.html">Getting started</a>
+<h4>Home page blocks</h4>
+<a href="../../en/blocks/hero.html">Hero slideshow</a>
+<a href="../../en/blocks/marquee.html">Scrolling text</a>
+<a href="../../en/blocks/category-links.html">Category links</a>
+<a href="../../en/blocks/products.html">Products</a>
+<a href="../../en/blocks/product-tabs.html">Product tabs</a>
+<a href="../../en/blocks/media-products.html">Media with products</a>
+<a href="../../en/blocks/lookbook.html">Shop the look</a>
+<a href="../../en/blocks/before-after.html">Before / after</a>
+<a href="../../en/blocks/video-reels.html">Shoppable reels</a>
+<a href="../../en/blocks/banner-grid.html">Editorial banners</a>
+<a href="../../en/blocks/features.html">Store features</a>
+<a href="../../en/blocks/image-text.html">Text, image or video</a>
+<a href="../../en/blocks/countdown.html">Countdown offer</a>
+<a href="../../en/blocks/featured-product.html">Featured product</a>
+<a href="../../en/blocks/swatch-links.html">Colour swatches</a>
+<a href="../../en/blocks/testimonials.html">Testimonials</a>
+<a href="../../en/blocks/locations.html">Store locations</a>
+<a href="../../en/blocks/scratch.html">Scratch &amp; win</a>
+<a href="../../en/blocks/depth.html">3D scroll showcase</a>
+<a href="../../en/blocks/social-gallery.html">Social gallery</a>
+<a href="../../en/blocks/faq.html">FAQ</a>
+<a href="../../en/blocks/brands.html">Brands</a>
+<a href="../../en/blocks/blog.html">From the blog</a>
+<a href="../../en/blocks/spacer.html">Spacer</a>
+<h4>Theme settings</h4>
+<a href="../../en/settings/style.html">Identity and style</a>
+<a href="../../en/settings/colors.html">Store colours and dark mode</a>
+<a href="../../en/settings/announcement.html">Announcement bar</a>
+<a href="../../en/settings/header.html">Header</a>
+<a href="../../en/settings/mobile.html">Mobile navigation</a>
+<a href="../../en/settings/card.html" aria-current="page">Product card</a>
+<a href="../../en/settings/listing.html">Category and search pages</a>
+<a href="../../en/settings/product.html">Product page</a>
+<a href="../../en/settings/cart.html">Cart</a>
+<a href="../../en/settings/footer.html">Footer</a>
+<a href="../../en/settings/floating.html">Floating contact buttons</a>
+<a href="../../en/settings/marketing.html">Marketing tools</a>
+<a href="../../en/settings/loader.html">Loading screen and navigation</a>
+<h4>Blog</h4>
+<a href="../../en/blog/why-ried.html">Why Ried?</a>
+</aside>
+<main id="main"><div class="doc">
+<div class="crumbs"><a href="../../en/index.html">Guide</a> › Theme settings</div>
+<h1>Product card</h1>
+<p class="lead">The product card across the store: image shape, what happens on hover, video, the add button, choosing size and colour, badges and rating.</p>
+
+<h2>How to use it</h2>
+<p>In the Salla dashboard: <strong>Themes → Customize (Ried) → Theme settings</strong>, then the group «بطاقة المنتج» (Product card).</p>
+<ol class="steps"><li>Choose the image shape that suits the products: portrait for fashion, square for perfume and jewellery.</li><li>Choose what happens on hover: a second image or a zoom.</li><li>Choose where the add button goes and how size and colour are picked from the card.</li><li>Show or hide the wishlist, quick view, rating and brand.</li></ol><p class="tip">💡 The second image, the video and the colour dots come from the product's images and options in the Salla dashboard.</p>
+<h2>All settings</h2>
+<div class="pair--editor pair"><div><div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Type and options</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><strong>Image shape</strong><small>The ratio of the product image frame, also used in the product page gallery · Appears on: every product card (home, categories, related products).</small></td><td>Drop-down<div><span class="opt">Portrait 3:4 (fashion)</span><span class="opt">Portrait 4:5</span><span class="opt">Square (perfume and jewellery)</span></div></td><td>Portrait 3:4 (fashion)</td></tr>
+<tr><td><strong>Image fit</strong><small>“Fill the frame” crops the edges; “Whole image” shows all of it with a margin · Appears on: every product card (home, categories, related products).</small></td><td>Drop-down<div><span class="opt">Fill the frame</span><span class="opt">Whole image inside the frame</span></div></td><td>Fill the frame</td></tr>
+<tr><td><strong>On hover</strong><small>What happens to the product image on hover on desktop · Appears on: every product card (home, categories, related products).</small></td><td>Drop-down<div><span class="opt">Show the second image</span><span class="opt">Gentle zoom</span><span class="opt">None</span></div></td><td>Show the second image</td></tr>
+<tr><td><strong>Product video on the card</strong><small>The first MP4 video in the product's images is used. The video is muted and only loads when it plays · Appears on: every product card (home, categories, related products).</small></td><td>Drop-down<div><span class="opt">Plays on hover</span><span class="opt">Plays when in view</span><span class="opt">Off</span></div></td><td>Plays on hover</td></tr>
+<tr><td><strong>Add-to-cart button</strong><small>Where the quick add-to-cart button goes · Appears on: every product card (home, categories, related products).</small></td><td>Drop-down<div><span class="opt">Bar over the image</span><span class="opt">Button under the price</span><span class="opt">+ icon on the image</span><span class="opt">No button</span></div></td><td>Bar over the image</td></tr>
+<tr><td><strong>Choosing size and colour from the card</strong><small>For products with options: a neat bar of size and colour choices to add without opening the product page. Complex options open quick view · Appears on: every product card (home, categories, related products).</small></td><td>Drop-down<div><span class="opt">Size and colour bar over the image</span><span class="opt">Open quick view</span><span class="opt">None</span></div></td><td>Size and colour bar over the image</td></tr>
+<tr><td><strong>Colour dots under the price</strong><small>Small circles in the product's available colours; hovering one changes the image · Appears on: every product card (home, categories, related products).</small></td><td>Switch</td><td>On</td></tr>
+<tr><td><strong>Wishlist button</strong><small>A heart on the product image to add it to the wishlist · Appears on: every product card (home, categories, related products).</small></td><td>Switch</td><td>On</td></tr>
+<tr><td><strong>Quick view button</strong><small>An eye icon that opens the product details in a window without leaving the page · Appears on: every product card (home, categories, related products).</small></td><td>Switch</td><td>On</td></tr>
+<tr><td><strong>Star rating</strong><small>The product's average rating and number of ratings · Appears on: every product card (home, categories, related products).</small></td><td>Switch</td><td>Off</td></tr>
+<tr><td><strong>Brand name above the product name</strong><small>A small line with the brand name when there is one · Appears on: every product card (home, categories, related products).</small></td><td>Switch</td><td>On</td></tr>
+<tr><td><strong>Sale badge</strong><small>How the discount shows on the product image · Appears on: every product card (home, categories, related products).</small></td><td>Drop-down<div><span class="opt">Discount percentage (-20%)</span><span class="opt">Amount saved</span><span class="opt">The word “Sale”</span></div></td><td>Discount percentage (-20%)</td></tr>
+<tr><td><strong>Text alignment</strong><small>Alignment of the name and price under the image · Appears on: every product card (home, categories, related products).</small></td><td>Drop-down<div><span class="opt">Start of line</span><span class="opt">Centred</span></div></td><td>Start of line</td></tr>
+<tr><td><strong>“Notify me when available” button for sold-out products</strong><small>Instead of the add button, lets the visitor ask to be notified when the product is back · Appears on: every product card (home, categories, related products).</small></td><td>Switch</td><td>On</td></tr>
+</tbody></table></div></div><div class="tall"><figure><img class="shot" src="../../assets/shots/settings/editor-card.webp" alt="Product card — editor" loading="lazy" decoding="async"><figcaption>In the theme editor</figcaption></figure></div></div>
+<nav class="pager"><a href="../../en/settings/mobile.html"><small>Previous</small>Mobile navigation</a><a href="../../en/settings/listing.html"><small>Next</small>Category and search pages</a></nav>
+</div></main>
+</div>
+<footer class="site">Ried theme for Salla · designed and built by <a href="https://binarymoon.tech">Binary Moon</a></footer>
+<script src="../../assets/docs.js" defer></script>
+</body>
+</html>
