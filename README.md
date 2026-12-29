@@ -40,22 +40,20 @@ lists any that are missing.
 ### Screenshots
 
 ```sh
-cp ~/salem-salla-theme/twilight.preview.json tools/.backup/   # once: keep your editor state
 node tools/products.mjs         # the dev store's product photos → tools/raw-products.json
 node tools/compose.mjs          # wide hero/banner images from those photos
 python3 -m http.server 5190 &   # serves the composed images to the dev server
-node tools/showcase.mjs         # showcase layout into the theme's twilight.preview.json
 node tools/shoot.mjs blocks     # every block, desktop + mobile
 node tools/shoot.mjs depth ring # the 3D block mid-motion (DEPTH_EFFECT=tunnel|tilt for the others)
 node tools/editor.mjs blocks    # each block's editor panel
 node tools/editor.mjs settings  # each settings group's editor panel
 node tools/settings-shots.mjs   # storefront results of the settings
 node tools/webp.mjs             # tools/raw/shots → assets/shots (WebP)
-node tools/showcase.mjs --restore
 ```
 
-`twilight.preview.json` is the theme's local editor state (git-ignored there); `--restore` puts
-your own back. Salla rate-limits the store API: if pages start failing with HTTP 429, wait a few
+The scripts never write to the theme. The showcase layout and each shot's settings
+(`tools/showcase.mjs`) are handed to the test browser only, and saving to the theme's
+`twilight.preview.json` is blocked there. Salla rate-limits the store API: if pages start failing with HTTP 429, wait a few
 minutes. `tools/settings-shots.mjs` pauses between pages for this reason (`PAUSE=ms`).
 
 ## Support

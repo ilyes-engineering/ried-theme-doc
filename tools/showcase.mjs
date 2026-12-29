@@ -1,24 +1,9 @@
-// Writes a showcase home layout into the theme's local editor state (twilight.preview.json, gitignored)
-// so the dev server renders every Ried block with real photos. Images are the dev store's own
-// product photos (tools/raw-products.json). Restore the original with `node tools/showcase.mjs --restore`.
-//
-//   node tools/showcase.mjs [--settings '{"header_layout":"split"}']   write
-//   node tools/showcase.mjs --restore                                  put the backup back
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+// The showcase home layout: every Ried block with real photos (the dev store's own product photos,
+// tools/raw-products.json). tools/shoot.mjs hands this state to its own browser pages only; nothing
+// is written to the theme, which is only read (twilight.json).
+import { readFileSync } from 'node:fs';
 
 const THEME = '/home/ilyescodes/salem-salla-theme';
-const TARGET = `${THEME}/twilight.preview.json`;
-const BACKUP = new URL('./.backup/twilight.preview.json', import.meta.url).pathname;
-const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex');
-
-if (process.argv.includes('--restore')) {
-  copyFileSync(BACKUP, TARGET);
-  console.log('restored', sha(TARGET) === sha(BACKUP) ? 'OK' : 'MISMATCH', sha(TARGET).slice(0, 12));
-  process.exit(0);
-}
-if (!existsSync(BACKUP)) throw new Error('No backup of twilight.preview.json: copy it to tools/.backup first.');
-
 const manifest = JSON.parse(readFileSync(`${THEME}/twilight.json`, 'utf8'));
 const products = JSON.parse(readFileSync(new URL('./raw-products.json', import.meta.url), 'utf8'));
 const img = (i) => products[i % products.length].image;
@@ -41,18 +26,18 @@ const ORDER = [
   ] }],
   ['ried-product-tabs'],
   ['ried-before-after', { title: 'قبل وبعد التنجيد', before: img(15), after: img(16) }],
-  ['ried-countdown', { title: 'تخفيضات نهاية العام', ends_at: soon(9), image: C('wide-1'), tone: 'dark', overlay: 0 }],
+  ['ried-countdown', { title: 'تخفيضات نهاية العام', description: 'خصومات على تشكيلة مختارة من الأثاث، والعرض ينتهي قريباً', ends_at: soon(9), image: C('wide-1'), tone: 'dark', overlay: 0 }],
   ['ried-features', { layout: 'cards' }],
   ['ried-image-text', { title: 'خشب طبيعي، صنعة متقنة', image: C('split-1'), button: 'قصتنا', button_2: 'تواصل معنا',
     paragraphs: [{ text: 'نختار الخشب بعناية ونصنع كل قطعة لتدوم سنوات، بتصاميم هادئة تناسب كل بيت. مساحة لقصة متجرك وما يميز منتجاته.' }] }],
   ['ried-swatch-links'],
   ['ried-depth', { effect: process.env.DEPTH_EFFECT || 'ring', items: [['كراسي', 3], ['كنب', 19], ['طاولات', 4], ['كمودينو', 7], ['إنارة', 9], ['طاولات سفرة', 13], ['كراسي هزازة', 10]].map(([title, i]) => ({ title, subtitle: 'مجموعة جديدة', image: img(i) })), button: 'تسوّق الكل' }],
-  ['ried-media-products', { image: C('tall-1'), media_title: 'مختارات الموسم', button: 'اكتشاف' }],
+  ['ried-media-products', { image: C('tall-1'), media_title: 'مختارات الموسم', description: 'قطع هادئة ومريحة لكل يوم.', button: 'اكتشاف' }],
   ['ried-lookbook', { looks: [
     { image: C('tall-2'), title: 'ركن القراءة', product_1: [pid(13)], x_1: 62, y_1: 70, product_2: [pid(18)], x_2: 30, y_2: 78, product_3: [pid(9)], x_3: 52, y_3: 36 },
   ] }],
   ['ried-video-reels', { reels: [0, 2, 4, 6].map((i, n) => ({ video: VIDEO, poster: img(i), product: [pid(i)], caption: ['@ried', 'إطلالة اليوم', 'جديدنا', 'الأكثر طلباً'][n] })) }],
-  ['ried-featured-product', { product: [pid(1)], ends_at: soon(3) }],
+  ['ried-featured-product', { product: [pid(5)], ends_at: soon(3) }],
   ['ried-testimonials'],
   ['brands', { style: 'grid' }],
   ['ried-social-gallery', { profile: 'https://instagram.com', images: [0, 5, 9, 12, 16, 19].map((i) => ({ image: img(i) })) }],
@@ -82,11 +67,10 @@ const layout = ORDER.map(([key, overrides = {}], i) => {
   return { id: `ried-${i}-${key}`, path: key, key: block.key, fields: merged };
 });
 
-const argSettings = process.argv.indexOf('--settings');
 // Every optional feature on, so the editor shows all its fields (popups and the loader are kept
 // out of storefront shots by tools/shoot.mjs).
 const DOCS = { mode_switch: true, custom_colors: true, scratch_popup: true, coupon_slide: true, coupon_code: 'RIED15', loader_style: 'logo',
   footer_layout: 'editorial', whatsapp_number: '966500000000', card_show_rating: true, announcement_enabled: true };
-const settings = { ...DOCS, ...(argSettings > 0 ? JSON.parse(process.argv[argSettings + 1]) : {}) };
-writeFileSync(TARGET, `${JSON.stringify({ enabled: true, settings, layout }, null, 2)}\n`);
-console.log(`showcase: ${layout.length} blocks, settings ${JSON.stringify(settings)}`);
+
+/** The preview state the theme's dev engine understands, with these settings on top. */
+export const showcaseState = (settings = {}) => ({ enabled: true, settings: { ...DOCS, ...settings }, layout });

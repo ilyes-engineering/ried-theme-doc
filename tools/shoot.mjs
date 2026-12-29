@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { showcaseState } from './showcase.mjs';
 const require = createRequire('/home/ilyescodes/Mobde3/');
 const { chromium } = require('playwright-core');
 
@@ -16,13 +17,28 @@ export async function browser() {
   return chromium.launch({ executablePath: process.env.HOME + '/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome' });
 }
 
-/** A page with popups, the loader and (by default) motion out of the way. */
-export async function open(b, { width = 1440, height = 900, mode = 'light', motion = false, popups = false, loader = false } = {}) {
+/** A page showing the showcase with `settings`, with popups, the loader and (by default) motion out
+ *  of the way. The state goes over the dev engine's in-browser channel, so it lives in this context
+ *  only; saving to the theme's twilight.preview.json is blocked. */
+export async function open(b, { width = 1440, height = 900, mode = 'light', motion = false, popups = false, loader = false, settings = {} } = {}) {
   const ctx = await b.newContext({ viewport: { width, height }, deviceScaleFactor: width < 500 ? 2 : 1, isMobile: width < 500, hasTouch: width < 500, reducedMotion: motion ? 'no-preference' : 'reduce', locale: 'ar-SA' });
+  await ctx.route('**/__twilight/preview**', (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));
+  await ctx.addInitScript((state) => {
+    // Repeated because the store only listens once the page has hydrated; an unchanged state is ignored.
+    const channel = new BroadcastChannel('twilight:preview');
+    setInterval(() => channel.postMessage({ from: 'ried-docs', state }), 300);
+  }, showcaseState(settings));
   await ctx.addInitScript(({ m, popups, loader }) => {
     try {
       localStorage.setItem('ried:color-mode', m);
       if (!loader) sessionStorage.setItem('ried:loader-seen', '1');
+      else {
+        // Hold the loader on screen: drop the timers that end it (250 ms after load, 1.2 s at most).
+        const timeout = window.setTimeout;
+        window.setTimeout = (fn, ms, ...a) => (ms === 250 || ms === 1200 ? 0 : timeout(fn, ms, ...a));
+        const listen = window.addEventListener;
+        window.addEventListener = (type, ...a) => (type === 'load' ? undefined : listen.call(window, type, ...a));
+      }
       if (!popups) for (const k of ['scratch', 'coupon']) { localStorage.setItem('ried:popup:' + k, String(Date.now())); sessionStorage.setItem('ried:popup:' + k, '1'); }
     } catch {}
   }, { m: mode, popups, loader });
@@ -42,7 +58,7 @@ export async function settle(p, root = 'body') {
 /** Hide dev-only overlays (the engine's theme-editor link) and, unless kept, the coupon tab. */
 export async function clean(p, keepPopups = false) {
   const coupon = keepPopups ? '' : ',.ried-coupon';
-  await p.addStyleTag({ content: `a[aria-label="Open the theme editor"],[class*="tsrd-"]${coupon}{display:none!important}` }).catch(() => {});
+  await p.addStyleTag({ content: `a[aria-label="Open the theme editor"],[class*="tsrd-"],.ried-skip${coupon}{display:none!important}` }).catch(() => {});
 }
 
 async function blocks(keys) {
