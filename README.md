@@ -49,6 +49,7 @@ node tools/editor.mjs blocks    # each block's editor panel
 node tools/editor.mjs settings  # each settings group's editor panel
 node tools/settings-shots.mjs   # storefront results of the settings
 node tools/webp.mjs             # tools/raw/shots → assets/shots (WebP)
+node tools/previews.mjs         # editor gallery previews for the marquee, spacer and 3D blocks
 ```
 
 The scripts never write to the theme. The showcase layout and each shot's settings
